@@ -1,11 +1,11 @@
 ---
-- hosts: leaf
+- hosts: switches
   become: true
   gather_facts: false
   roles:
     - {role: acl, tags: ["acl"]}
-    
-- hosts: spine leaf
+
+- hosts: switches
   connection: ansible.netcommon.httpapi
   gather_facts: false
   vars:
