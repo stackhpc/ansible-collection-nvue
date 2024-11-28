@@ -1,7 +1,7 @@
 ---
-- name: restart networking
-  become: true
-  command: ifreload -a
+#- name: restart networking
+#  become: true
+#  command: ifreload -a
 
 - name: restart lldpd
   service:
@@ -15,14 +15,8 @@
     state: restarted
     enabled: true
 
-- name: start iperf-server service
+- name: restart networking
   service: 
-    name: iperf-server
+    name: networking
     state: restarted
     enabled: true
-
-#- name: start wjh service
-#  service: 
-#    name: wjh
-#    state: restarted
-#    enabled: true
