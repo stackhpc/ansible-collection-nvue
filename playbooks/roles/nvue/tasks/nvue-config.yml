@@ -1,0 +1,43 @@
+---
+- name: Create new revision
+  nvidia.nvue.config:
+    state: new
+  register: revision
+
+- name: Dump revision
+  ansible.builtin.debug:
+    msg: '{{ revision.revid }}'
+
+- name: Configuration common to leaf and spine
+  ansible.builtin.import_tasks: nvue-common.yml
+
+- name: Leaf configuration
+  ansible.builtin.import_tasks: nvue-leaf.yml
+  when: 
+    - inventory_hostname in groups['leaf']
+
+- name: Spine configuration
+  ansible.builtin.import_tasks: nvue-spine.yml
+  when: 
+    - inventory_hostname in groups['spine']
+
+- name: Apply new revision
+  nvidia.nvue.config:
+    state: apply
+    revid: '{{ revision.revid }}'
+    force: true
+    wait: 10
+  register: revision
+
+- name: Dump previous output
+  ansible.builtin.debug:
+    msg: '{{ revision }}'
+
+- name: Get the current config
+  nvidia.nvue.api:
+    operation: get
+  register: output
+
+- name: Print current config
+  ansible.builtin.debug:
+    msg: "{{ output }}"

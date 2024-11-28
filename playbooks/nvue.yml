@@ -1,11 +1,23 @@
 ---
 - hosts: spine leaf
+  connection: ansible.netcommon.httpapi
+  gather_facts: false
+  vars:
+    ansible_network_os: nvidia.nvue.httpapi
+    ansible_httpapi_port: 8765
+    ansible_httpapi_use_ssl: true
+    ansible_httpapi_validate_certs: false
+    ansible_python_interpreter: /usr/bin/python3
+  become: true
+  roles:
+    - {role: nvue, tags: ["nvue"]}
+
+- hosts: leaf
   become: true
   gather_facts: false
   roles:
-    - {role: nvue, tags: ["nvue"]}
-  vars:
-    ansible_python_interpreter: /usr/bin/python3
+    - {role: acl, tags: ["acl"]}
+    
 
 - hosts: server
   become: true
