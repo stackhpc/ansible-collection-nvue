@@ -1,0 +1,19 @@
+---
+vni10:
+  name: vni10
+  type: "l2"
+  bridge:
+    access: 10
+  vxlan_id: 10
+vni20:
+  name: vni20
+  type: "l2"
+  bridge:
+    access: 20
+  vxlan_id: 20
+vniRED:
+  name: vniRED
+  type: "l3"
+  bridge:
+    access: 4001
+  vxlan_id: 4001

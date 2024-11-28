@@ -1,0 +1,75 @@
+---
+- name: Configure system settings
+  nvidia.nvue.system:
+    state: merged
+    revid: '{{ revision.revid }}'
+    data:
+      hostname: '{{ hostname }}'
+      timezone: '{{ timezone }}'
+      login_message:
+        post_login: '{{ post_login_message }}'
+        pre_login: '{{ pre_login_message }}'
+
+- name: Set interface
+  nvidia.nvue.interface:
+    state: merged
+    revid: '{{ revision.revid }}'
+    data:
+      - id: '{{ item }}'
+        link:
+          state:
+            - id: 'up'
+        type: 'swp'
+  with_items: "{{ interfaces_up }}"
+
+- name: Set interface IP address
+  nvidia.nvue.interface:
+    state: merged
+    revid: '{{ revision.revid }}'
+    data:
+      - id: 'eth0'
+        ip:
+          address:
+            - id: '{{ eth0_ip }}'
+          vrf: 'mgmt'
+        type: 'eth'
+      - id: 'lo'
+        ip:
+          address:
+            - id: '{{ lo_ip }}'
+
+- name: Set router
+  nvidia.nvue.router:
+    state: merged
+    revid: '{{ revision.revid }}'
+    data:
+      bgp:
+        enable: 'on'
+        autonomous_system: '{{ bgp_asn }}'
+        router_id: '{{ bgp_routerid }}'
+
+- name: Set vrf
+  nvidia.nvue.vrf:
+    state: merged
+    revid: '{{ revision.revid }}'
+    data:
+      - id: 'default'
+        router:
+          bgp:
+            address_family:
+              ipv4_unicast:
+                enable: 'on'
+                redistribute:
+                  connected:
+                    enable: 'on'
+            peer_group:
+              - id: 'underlay'
+                address_family:
+                  l2vpn_evpn:
+                    enable: 'on'
+                remote_as: 'external'
+            neighbor:
+              - id: '{{ item }}'
+                peer_group: 'underlay'
+            enable: 'on'
+  with_items: "{{ bgp_neighbors }}"

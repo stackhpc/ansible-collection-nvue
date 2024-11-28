@@ -1,0 +1,140 @@
+---
+- name: Set VLAN interfaces
+  nvidia.nvue.interface:
+    state: merged
+    revid: '{{ revision.revid }}'
+    data:
+      - id: '{{ item.id }}'
+        ip:
+          address:
+            - id: '{{ item.ip }}'
+          vrr:
+            address:
+              - id: '{{ item.vrrip }}'
+            mac_address: '{{ item.vrrmac }}'
+            state:
+              - id: 'up'
+          vrf: '{{ item.vrf }}'
+        vlan: '{{ item.vlan }}'
+        type: 'svi'
+  with_items: "{{ vlan_config }}"
+
+- name: Set Bond interfaces
+  nvidia.nvue.interface:
+    state: merged
+    revid: '{{ revision.revid }}'
+    data:
+      - id: '{{ item.id }}'
+        bond:
+          mlag:
+            enable: 'on'
+            id: '{{ item.mlagid }}'
+          lacp_bypass: 'on'
+          member:
+            - id: '{{ item.member }}'
+        bridge:
+          domain:
+            - id: '{{ item.bridge }}'
+              access:  '{{ item.access }}'
+        link:
+          mtu: '{{ item.mtu }}'
+        type: 'bond'
+  with_items: "{{ bond_config }}"
+
+- name: Set bridge VLANs
+  nvidia.nvue.bridge:
+    state: merged
+    revid: '{{ revision.revid }}'
+    data:
+      - id: 'br_default'
+        vlan:
+          - id: '{{ item.vlan }}'
+            vni:
+              - id: '{{ item.vni }}'
+  with_items: "{{ vlan_config }}"
+
+- name: Set MLAG interfaces
+  nvidia.nvue.interface:
+    state: merged
+    revid: '{{ revision.revid }}'
+    data:
+      - id: 'peerlink'
+        bond:
+          member:
+            - id: 'swp49'
+            - id: 'swp50'
+        type: 'peerlink'
+
+- name: Set mlag
+  nvidia.nvue.mlag:
+    state: merged
+    revid: '{{ revision.revid }}'
+    data:
+      enable: 'on'
+      init_delay: 100
+      mac_address: '{{ mlag_mac }}'
+      backup:
+        - id: '{{ mlag_backup }}'
+      peer_ip: 'linklocal'
+      priority: 1000
+
+- name: Set vxlan
+  nvidia.nvue.vxlan:
+    state: merged
+    revid: '{{ revision.revid }}'
+    data:
+      mlag:
+        shared_address: '{{ vxlan_shared_address }}'
+      source:
+        address: '{{ bgp_routerid }}'
+      arp_nd_suppress: 'on'
+
+- name: Set VRF
+  nvidia.nvue.vrf:
+    state: merged
+    revid: '{{ revision.revid }}'
+    data:
+      - id: '{{ item.id }}'
+        evpn:
+          vni:
+            - id: '{{ item.vni }}'
+        router:
+          bgp:
+            autonomous_system: '{{ bgp_asn }}'
+            router_id: '{{ bgp_routerid }}'
+            address_family:
+              ipv4_unicast:
+                redistribute:
+                  connected:
+                    enable: 'on'
+                route_export:
+                  to_evpn:
+                    enable: 'on'
+  with_items: "{{ vrf_config }}"
+
+- name: default VRF
+  nvidia.nvue.vrf:
+    state: merged
+    revid: '{{ revision.revid }}'
+    data:
+      - id: 'default'
+        router:
+          bgp:
+            neighbor:
+              - id: 'peerlink.4094'
+                peer_group: 'underlay'
+        
+- name: Set system global mac
+  nvidia.nvue.system:
+    state: merged
+    revid: '{{ revision.revid }}'
+    data:
+      system_global:
+        anycast_mac: '{{ mlag_mac }}'
+
+- name: Enable EVPN
+  nvidia.nvue.evpn:
+    state: merged
+    revid: '{{ revision.revid }}'
+    data:
+      enable: 'on'

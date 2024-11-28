@@ -1,0 +1,10 @@
+---
+- name: apply nvue changes
+  become: true
+  command: nv config apply -y
+
+- name: restart sshd
+  become: true
+  service:
+    name: sshd
+    state: restarted

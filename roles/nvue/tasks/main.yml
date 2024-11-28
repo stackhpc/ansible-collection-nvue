@@ -1,0 +1,14 @@
+- name: Setup the switch configuration
+  ansible.builtin.import_tasks: nvue-config.yml
+
+- name: copy icmp acl rule to leafs
+  copy: 
+    src: 10test.rules
+    dest: /etc/cumulus/acl/policy.d/
+    mode: 0644
+  when: 
+    - inventory_hostname in groups['leaf']
+#  notify: install acl to hw
+
+- name: Force all notified handlers to run at this point, not waiting for normal syn$
+  meta: flush_handlers

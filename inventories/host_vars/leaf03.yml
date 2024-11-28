@@ -1,0 +1,12 @@
+---
+ansible_host: "192.168.200.13"
+hostname: "leaf03"
+eth0_ip: "192.168.200.13/24"
+lo_ip: "10.10.10.3/32"
+vlan10_ip: "10.1.10.4/24"
+vlan20_ip: "10.1.20.4/24"
+mlag_mac: "44:38:39:BE:EF:BB"
+mlag_backup: "10.10.10.4"
+bgp_asn: '65103'
+bgp_routerid: '10.10.10.3'
+vxlan_shared_address: '10.0.1.34'

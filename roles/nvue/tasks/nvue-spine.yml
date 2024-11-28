@@ -1,0 +1,12 @@
+---
+- name: Enable l2vpn-evpn on spine
+  nvidia.nvue.vrf:
+    state: merged
+    revid: '{{ revision.revid }}'
+    data:
+      - id: 'default'
+        router:
+          bgp:
+            address_family:
+              l2vpn_evpn:
+                enable: 'on'
