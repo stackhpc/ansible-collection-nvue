@@ -1,8 +1,18 @@
+- name: Reset eth0 interface
+  nvidia.nvue.command:
+    commands:
+      - unset interface eth0 ip address
+      - set interface eth0 ip address '{{ eth0_ip }}'
+    atomic: true
+    assume_yes: true
+
 - name: copy icmp acl rule to leafs
   copy: 
     src: 10test.rules
     dest: /etc/cumulus/acl/policy.d/
     mode: 0644
+  when: 
+    - inventory_hostname in groups['leaf']
 #  notify: install acl to hw
 
 - name: Force all notified handlers to run at this point, not waiting for normal syn$

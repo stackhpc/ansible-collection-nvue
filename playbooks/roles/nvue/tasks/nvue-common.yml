@@ -22,17 +22,11 @@
         type: 'swp'
   with_items: "{{ interfaces_up }}"
 
-- name: Set interface IP address
+- name: Set interface lo IP address
   nvidia.nvue.interface:
     state: merged
     revid: '{{ revision.revid }}'
     data:
-      - id: 'eth0'
-        ip:
-          address:
-            - id: '{{ eth0_ip }}'
-          vrf: 'mgmt'
-        type: 'eth'
       - id: 'lo'
         ip:
           address:

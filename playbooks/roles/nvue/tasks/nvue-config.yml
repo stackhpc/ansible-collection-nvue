@@ -32,12 +32,3 @@
 - name: Dump previous output
   ansible.builtin.debug:
     msg: '{{ revision }}'
-
-- name: Get the current config
-  nvidia.nvue.api:
-    operation: get
-  register: output
-
-- name: Print current config
-  ansible.builtin.debug:
-    msg: "{{ output }}"

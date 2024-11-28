@@ -1,4 +1,10 @@
 ---
+- hosts: leaf
+  become: true
+  gather_facts: false
+  roles:
+    - {role: acl, tags: ["acl"]}
+    
 - hosts: spine leaf
   connection: ansible.netcommon.httpapi
   gather_facts: false
@@ -11,12 +17,6 @@
   become: true
   roles:
     - {role: nvue, tags: ["nvue"]}
-
-- hosts: leaf
-  become: true
-  gather_facts: false
-  roles:
-    - {role: acl, tags: ["acl"]}
     
 
 - hosts: server
