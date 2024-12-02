@@ -71,7 +71,7 @@
     revid: '{{ revision.revid }}'
     data:
       enable: 'on'
-      init_delay: 100
+      init_delay: 10
       mac_address: '{{ mlag_mac }}'
       backup:
         - id: '{{ mlag_backup }}'

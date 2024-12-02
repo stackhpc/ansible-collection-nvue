@@ -1,9 +1,9 @@
 ---
 interfaces_up:
-  - "swp49"
-  - "swp50"
-  - "swp51"
-  - "swp52"
+  - "swp29"
+  - "swp30"
+  - "swp31"
+  - "swp32"
   - "swp1"
   - "swp2"
 vlan_config:
@@ -15,8 +15,8 @@ bond_config:
 vrf_config:
   - { id: 'RED', vni: 4001 }
 peerlink_members:
-  - "swp49"
-  - "swp50"
+  - "swp29"
+  - "swp30"
 bgp_neighbors:
-  - "swp51"
-  - "swp52"
+  - "swp31"
+  - "swp32"
