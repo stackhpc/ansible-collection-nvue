@@ -10,13 +10,10 @@ vlan_config:
   - { id: 'vlan10', ip: '{{ vlan10_ip }}', vlan: '10', vni: '10', vrrip: '10.1.10.1/24', vrrmac: '00:00:00:00:00:10', vrf: 'RED'}
   - { id: 'vlan20', ip: '{{ vlan20_ip }}', vlan: '20', vni: '20', vrrip: '10.1.20.1/24', vrrmac: '00:00:00:00:00:20', vrf: 'RED'}
 bond_config:
-  - { id: 'bond1', mlagid: 1, member: 'swp1', bridge: 'br_default', mtu: 9000, access: 10}
-  - { id: 'bond2', mlagid: 2, member: 'swp2', bridge: 'br_default', mtu: 9000, access: 20}
+  - { id: 'bond1', localid: 1, member: 'swp1', bridge: 'br_default', mtu: 9000, access: 10, dfpreference: 50000 }
+  - { id: 'bond2', localid: 2, member: 'swp2', bridge: 'br_default', mtu: 9000, access: 20, dfpreference: 50000 }
 vrf_config:
   - { id: 'RED', vni: 4001 }
-peerlink_members:
-  - "swp29"
-  - "swp30"
 bgp_neighbors:
   - "swp31"
   - "swp32"

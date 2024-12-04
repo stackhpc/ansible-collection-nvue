@@ -5,8 +5,7 @@ eth0_ip: "192.168.200.5/24"
 lo_ip: "10.10.10.1/32"
 vlan10_ip: "10.1.10.2/24"
 vlan20_ip: "10.1.20.2/24"
-mlag_mac: "44:38:39:BE:EF:AA"
-mlag_backup: "10.10.10.2"
+mh_mac: "44:38:39:BE:EF:AA"
 bgp_asn: '65101'
 bgp_routerid: '10.10.10.1'
 vxlan_shared_address: '10.0.1.12'
