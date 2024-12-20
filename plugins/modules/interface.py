@@ -178,6 +178,13 @@ options:
                                         choices:
                                             - 'on'
                                             - 'off'
+                                    bpdu_filter:
+                                        description: BPDU Filter.
+                                        required: false
+                                        type: str
+                                        choices:
+                                            - 'on'
+                                            - 'off'
                                     network:
                                         description: Bridge assurance capability for a port.
                                         required: false
@@ -840,6 +847,7 @@ def main():
                     admin_edge=dict(type='str', required=False, choices=['on', 'off']),
                     auto_edge=dict(type='str', required=False, choices=['on', 'off']),
                     bpdu_guard=dict(type='str', required=False, choices=['on', 'off']),
+                    bpdu_filter=dict(type='str', required=False, choices=['on', 'off']),
                     network=dict(type='str', required=False, choices=['on', 'off']),
                     vlan=dict(type='list', required=False, elements='dict', options=dict(
                         id=dict(type='str', required=False),
