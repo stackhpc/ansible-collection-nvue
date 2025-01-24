@@ -91,6 +91,14 @@ options:
                         choices:
                             - 'on'
                             - 'off'
+                    lacp_rate:
+                        description: Set the rate at which the link partner transmits LACP control packets.
+                                     'fast' is every 1 second, 'slow'= is every 30 seconds. Default is 'fast'.
+                        required: false
+                        type: str
+                        choices:
+                            - 'fast'
+                            - 'slow'
                     member:
                         description: Bond member interface
                         required: false
@@ -830,6 +838,7 @@ def main():
         bond=dict(type='dict', required=False, options=dict(
             mode=dict(type='str', required=False, choices=['lacp', 'static']),
             lacp_bypass=dict(type='str', required=False, choices=['on', 'off']),
+            lacp_rate=dict(type='str', required=False, choices=['fast', 'slow']),
             member=dict(type='list', required=False, elements='dict', options=dict(
                 id=dict(type='str', required=False)
             )),
