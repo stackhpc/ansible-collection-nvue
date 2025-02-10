@@ -256,6 +256,10 @@ options:
                                                 description: ip prefix list to use
                                                 type: str
                                                 required: false
+                                            community_list:
+                                                description: community list to use
+                                                type: str
+                                                required: false
                                     set:
                                         description: Route map set
                                         type: dict
@@ -454,6 +458,7 @@ def main():
                     match=dict(type='dict', required=False, options=dict(
                         type=dict(type='str', required=False, choices=['ipv4', 'ipv6']),
                         ip_prefix_list=dict(type='str', required=False))
+                        community_list=dict(type='str', required=False))
                     ),
                     set=dict(type='dict', required=False, options=dict(
                         community=dict(type='list', required=False, elements='dict', options=dict(
