@@ -457,7 +457,7 @@ def main():
                     )),
                     match=dict(type='dict', required=False, options=dict(
                         type=dict(type='str', required=False, choices=['ipv4', 'ipv6']),
-                        ip_prefix_list=dict(type='str', required=False))
+                        ip_prefix_list=dict(type='str', required=False),
                         community_list=dict(type='str', required=False))
                     ),
                     set=dict(type='dict', required=False, options=dict(

@@ -2,8 +2,8 @@
     "docs": "https://docs.ansible.com/ansible-core/2.16/dev_guide/testing/sanity/validate-modules.html", 
     "results": [
         {
-            "message": "The test `ansible-test sanity --test validate-modules` [[explain](https://docs.ansible.com/ansible-core/2.16/dev_guide/testing/sanity/validate-modules.html)] failed with 1 error:", 
-            "output": "plugins/modules/vrf.py:0:0: python-syntax-error: Python SyntaxError while parsing module"
+            "message": "The test `ansible-test sanity --test validate-modules` [[explain](https://docs.ansible.com/ansible-core/2.16/dev_guide/testing/sanity/validate-modules.html)] failed with 2 errors:", 
+            "output": "plugins/modules/router.py:0:0: parameter-type-not-in-doc: Argument 'community_list' in argument_spec found in data -> policy -> route_map -> rule -> match defines type as 'str' but documentation doesn't define type\nplugins/modules/router.py:0:0: undocumented-parameter: Argument 'community_list' found in data -> policy -> route_map -> rule -> match is listed in the argument_spec, but not documented in the module documentation"
         }
     ], 
     "verified": false
