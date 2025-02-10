@@ -72,6 +72,26 @@ options:
                                 description: VNI.
                                 required: false
                                 type: str
+            loopback:
+                description: The loopback IP interface associated with this VRF.
+                required: false
+                type: dict
+                suboptions:
+                    ip:
+                        description: Properties associated with the loopback IP address on this VRF.
+                        required: false
+                        type: dict
+                        suboptions:
+                            address:
+                                description: static IPv4 or IPv6 address.
+                                required: false
+                                type: list
+                                elements: dict
+                                suboptions:
+                                    id:
+                                        description: An IP address with prefix.
+                                        required: false
+                                        type: str
             router:
                 description: Router configuration on the VRF.
                 required: false
@@ -95,6 +115,10 @@ options:
                                 type: int
                             router_id:
                                 description: BGP router-id for this VRF. If "auto", inherit from the global config. This is the default.
+                                required: false
+                                type: str
+                            rd:
+                                description: BGP Route Distinguisher to use when this VRF routes have to be exported.
                                 required: false
                                 type: str
                             address_family:
@@ -142,6 +166,38 @@ options:
                                                                 choices:
                                                                     - 'on'
                                                                     - 'off'
+                                            route_import:
+                                                description: Route import.
+                                                required: false
+                                                type: dict
+                                                suboptions:
+                                                    from_vrf:
+                                                        description: Controls for VRF to VRF route leaking for this address-family.
+                                                        required: false
+                                                        type: dict
+                                                        suboptions:
+                                                            enable:
+                                                                description: Turn the feature 'on' or 'off'.
+                                                                required: false
+                                                                type: str
+                                                                choices:
+                                                                    - 'on'
+                                                                    - 'off'
+                                                            route_map:
+                                                                description: Route-map to control the import of routes into EVPN
+                                                                required: false
+                                                                type: str
+                                                            list:
+                                                                description: List of VRFs the routes can be imported from
+                                                                required: false
+                                                                type: list
+                                                                elements: dict
+                                                                suboptions:
+                                                                    id:
+                                                                        description: VRF
+                                                                        required: false
+                                                                        type: str
+
                                             redistribute:
                                                 description: Route redistribute.
                                                 required: false
@@ -455,7 +511,28 @@ options:
                                         suboptions:
                                             route_target:
                                                 description: List of the RTs to attach to host or prefix routes when importing them into VRF or "auto".
-                                                             If "auto", the RT will be derived. This is the default..
+                                                             If "auto", the RT will be derived. This is the default.
+                                                required: false
+                                                type: list
+                                                elements: dict
+                                                suboptions:
+                                                    id:
+                                                        description: A route target identifier.
+                                                        required: false
+                                                        type: str
+                            route_export:
+                                description: Controls for exporting ipv4 and ipv6 routes from this VRF.
+                                required: false
+                                type: dict
+                                suboptions:
+                                    to_evpn:
+                                        description: Controls for exporting routes from this VRF into EVPN.
+                                        required: false
+                                        type: dict
+                                        suboptions:
+                                            route_target:
+                                                description: List the RTs to attach to host or prefix routes when exporting them into EVPN or "auto".
+                                                             If "auto", the RT will be derived. This is the default.
                                                 required: false
                                                 type: list
                                                 elements: dict
@@ -671,11 +748,19 @@ def main():
                 id=dict(type='str', required=False))
             )
         )),
+        loopback=dict(type='dict', required=False, options=dict(
+            ip=dict(type='dict', required=False, options=dict(
+                address=dict(type='list', required=False, elements='dict', options=dict(
+                    id=dict(type='str', required=False))
+                )
+            ))
+        )),
         router=dict(type='dict', required=False, options=dict(
             bgp=dict(type='dict', required=False, options=dict(
                 enable=dict(type='str', required=False, choices=['on', 'off']),
                 autonomous_system=dict(type='int', required=False),
                 router_id=dict(type='str', required=False),
+                rd=dict(type='str', required=False),
                 address_family=dict(type='dict', required=False, options=dict(
                     ipv4_unicast=dict(type='dict', required=False, options=dict(
                         enable=dict(type='str', required=False, choices=['on', 'off']),
@@ -685,6 +770,15 @@ def main():
                         route_export=dict(type='dict', required=False, options=dict(
                             to_evpn=dict(type='dict', required=False, options=dict(
                                 enable=dict(type='str', required=False, choices=['on', 'off'])
+                            ))
+                        )),
+                        route_import=dict(type='dict', required=False, options=dict(
+                            from_vrf=dict(type='dict', required=False, options=dict(
+                                enable=dict(type='str', required=False, choices=['on', 'off']),
+                                route_map=dict(type='str', required=False),
+                                list=dict(type='list', required=False, elements='dict', options=dict(
+                                    id=dict(type='str', required=False)
+                                ))
                             ))
                         )),
                         redistribute=dict(type='dict', required=False, options=dict(
@@ -773,6 +867,13 @@ def main():
                 )),
                 route_import=dict(type='dict', required=False, options=dict(
                     from_evpn=dict(type='dict', required=False, options=dict(
+                        route_target=dict(type='list', required=False, elements='dict', options=dict(
+                            id=dict(type='str', required=False)
+                        ))
+                    ))
+                )),
+                route_export=dict(type='dict', required=False, options=dict(
+                    to_evpn=dict(type='dict', required=False, options=dict(
                         route_target=dict(type='list', required=False, elements='dict', options=dict(
                             id=dict(type='str', required=False)
                         ))

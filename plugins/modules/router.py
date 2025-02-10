@@ -118,6 +118,43 @@ options:
                 type: dict
                 required: false
                 suboptions:
+                    community_list:
+                        description: Community lists
+                        type: list
+                        required: false
+                        elements: dict
+                        suboptions:
+                            id:
+                                description: A community list is used for matching BGP community policies.
+                                type: str
+                                required: false
+                            rule:
+                                description: Community list rule
+                                type: list
+                                required: false
+                                elements: dict
+                                suboptions:
+                                    id:
+                                        description: numerical id for the rule (rules are applied in order)
+                                        type: int
+                                        required: false
+                                    community:
+                                        description: community expression
+                                        type: list
+                                        required: false
+                                        elements: dict
+                                        suboptions:
+                                            id:
+                                                description: A community name
+                                                type: str
+                                                required: false
+                                    action:
+                                        description: action to take on the rule
+                                        type: str
+                                        choices:
+                                            - permit
+                                            - deny
+                                        required: false
                     prefix_list:
                         description: prefix lists to be used in routing policies
                         type: list
@@ -219,6 +256,21 @@ options:
                                                 description: ip prefix list to use
                                                 type: str
                                                 required: false
+                                    set:
+                                        description: Route map set
+                                        type: dict
+                                        required: false
+                                        suboptions:
+                                            community:
+                                                description: Collection of BGP communities
+                                                type: list
+                                                required: false
+                                                elements: dict
+                                                suboptions:
+                                                    id:
+                                                        description: BGP Community
+                                                        required: false
+                                                        type: str
             vrr:
                 description: VRR global configuration.
                 required: false
@@ -369,6 +421,16 @@ def main():
             link_utilization_threshold=dict(type='str', required=False, choices=['on', 'off'])
         )),
         policy=dict(type='dict', required=False, options=dict(
+            community_list=dict(type='list', required=False, elements='dict', options=dict(
+                id=dict(type='str', required=False),
+                rule=dict(type='list', required=False, elements='dict', options=dict(
+                    id=dict(type='int', required=False),
+                    community=dict(type='list', required=False, elements='dict', options=dict(
+                        id=dict(type='str', required=False)
+                    )),
+                    action=dict(type='str', required=False, choices=['permit', 'deny'])
+                ))
+            )),
             prefix_list=dict(type='list', required=False, elements='dict', options=dict(
                 id=dict(type='str', required=False),
                 type=dict(type='str', required=False, choices=['ipv4', 'ipv6']),
@@ -392,7 +454,12 @@ def main():
                     match=dict(type='dict', required=False, options=dict(
                         type=dict(type='str', required=False, choices=['ipv4', 'ipv6']),
                         ip_prefix_list=dict(type='str', required=False))
-                    )
+                    ),
+                    set=dict(type='dict', required=False, options=dict(
+                        community=dict(type='list', required=False, elements='dict', options=dict(
+                            id=dict(type='str', required=False)
+                        ))
+                    ))
                 ))
             ))
         ))

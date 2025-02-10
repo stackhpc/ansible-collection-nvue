@@ -1,9 +1,9 @@
 {
-    "docs": "https://docs.ansible.com/ansible-core/2.13/dev_guide/testing/sanity/pylint.html", 
+    "docs": "https://docs.ansible.com/ansible-core/2.16/dev_guide/testing/sanity/pylint.html", 
     "results": [
         {
-            "message": "The test `ansible-test sanity --test pylint` [[explain](https://docs.ansible.com/ansible-core/2.13/dev_guide/testing/sanity/pylint.html)] failed with 1 error:", 
-            "output": "plugins/httpapi/httpapi.py:12:0: misplaced-future: __future__ import is not the first non docstring statement"
+            "message": "The test `ansible-test sanity --test pylint` [[explain](https://docs.ansible.com/ansible-core/2.16/dev_guide/testing/sanity/pylint.html)] failed with 1 error:", 
+            "output": "plugins/modules/vrf.py:868:30: syntax-error: Parsing failed: 'invalid syntax. Perhaps you forgot a comma? (<unknown>, line 868)'"
         }
     ], 
     "verified": false

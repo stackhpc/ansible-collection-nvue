@@ -81,7 +81,34 @@ options:
                         description: Shared anycast address for MLAG peers.
                         required: false
                         type: str
-
+            flooding:
+                description: Configuration to specify how BUM traffic in the overlay is handled. This applies to all overlays (VNIs),
+                             but can be overridden by VNI-specific configuration.
+                required: false
+                type: dict
+                suboptions:
+                    enable:
+                        description: Turn the feature 'on' or 'off'. The feature is disabled by default.
+                        required: false
+                        type: str
+                        choices:
+                            - 'on'
+                            - 'off'
+                    multicast_group:
+                        description: BUM traffic is sent to the specified multicast group and will be received by receivers who are interested in that group.
+                                     This usually requires PIM-SM to be used in the network.
+                        required: false
+                        type: str
+                    head_end_replication:
+                        description: BUM traffic is replicated and individual copies sent to remote destinations.
+                        required: false
+                        type: list
+                        elements: dict
+                        suboptions:
+                            id:
+                                description: An IPv4 address
+                                required: false
+                                type: str
     revid:
         description: Revision ID to query/to apply config to.
         required: false
@@ -146,6 +173,13 @@ def main():
         )),
         mlag=dict(type='dict', required=False, options=dict(
             shared_address=dict(type="str", required=False)
+        )),
+        flooding=dict(type='dict', required=False, options=dict(
+            enable=dict(type='str', required=False, choices=['on', 'off']),
+            multicast_group=dict(type='str', required=False),
+            head_end_replication=dict(type='list', required=False, elements='dict', options=dict(
+                id=dict(type='str', required=False)
+            ))
         ))
     )
 
