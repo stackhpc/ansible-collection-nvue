@@ -345,6 +345,46 @@ options:
                                                      configuration but the actual ASN is immaterial. If specified as 'internal', it means an IBGP configuration.
                                         required: false
                                         type: str
+                                    ttl_security:
+                                        description: RFC 5082
+                                        required: false
+                                        type: dict
+                                        suboptions:
+                                            enable:
+                                                description: Turn the feature 'on' or 'off'.
+                                                required: false
+                                                type: str
+                                                choices:
+                                                    - 'on'
+                                                    - 'off'
+                                            hops:
+                                                description: Number of hops
+                                                required: false
+                                                type: int
+                                    bfd:
+                                        description: Specifies whether to track BGP peering sessions using this configuration via BFD.
+                                        required: false
+                                        type: dict
+                                        suboptions:
+                                            enable:
+                                                description: Turn the feature 'on' or 'off'.
+                                                required: false
+                                                type: str
+                                                choices:
+                                                    - 'on'
+                                                    - 'off'
+                                            detect_multiplier:
+                                                description: Detect multiplier
+                                                required: false
+                                                type: int
+                                            min_rx_interval:
+                                                description: Minimum receive interval
+                                                required: false
+                                                type: int
+                                            min_tx_interval:
+                                                description: Minimum transmit interval. The actual value used is the smaller of this or what the peer expects.
+                                                required: false
+                                                type: int
                                     address_family:
                                         description: Address family specific configuration.
                                         required: false
@@ -396,6 +436,30 @@ options:
                                                 description: source IP address of the TCP connection, which is often used as the BGP next hop for Updates.
                                                 type: str
                                                 required: false
+                                    bfd:
+                                        description: Specifies whether to track BGP peering sessions using this configuration via BFD.
+                                        required: false
+                                        type: dict
+                                        suboptions:
+                                            enable:
+                                                description: Turn the feature 'on' or 'off'.
+                                                required: false
+                                                type: str
+                                                choices:
+                                                    - 'on'
+                                                    - 'off'
+                                            detect_multiplier:
+                                                description: Detect multiplier
+                                                required: false
+                                                type: int
+                                            min_rx_interval:
+                                                description: Minimum receive interval
+                                                required: false
+                                                type: int
+                                            min_tx_interval:
+                                                description: Minimum transmit interval. The actual value used is the smaller of this or what the peer expects.
+                                                required: false
+                                                type: int
                                     address_family:
                                         description: Address family specific configuration.
                                         required: false
@@ -820,6 +884,16 @@ def main():
                     update_source=dict(type='str', required=False),
                     type=dict(type='str', required=False, choices=['numbered', 'unnumbered']),
                     remote_as=dict(type='str', required=False),
+                    ttl_security=dict(type='dict', required=False, options=dict(
+                        enable=dict(type='str', required=False, choices=['on', 'off']),
+                        hops=dict(type='int', required=False)
+                    )),
+                    bfd=dict(type='dict', required=False, options=dict(
+                        enable=dict(type='str', required=False, choices=['on', 'off']),
+                        detect_multiplier=dict(type='int', required=False),
+                        min_rx_interval=dict(type='int', required=False),
+                        min_tx_interval=dict(type='int', required=False)
+                    )),
                     address_family=dict(type='dict', required=False, options=dict(
                         l2vpn_evpn=dict(type='dict', required=False, options=dict(
                             enable=dict(type='str', required=False, choices=['on', 'off'])
@@ -833,6 +907,12 @@ def main():
                         extended_nexthop=dict(type='str', required=False, choices=['on', 'off', 'auto']),
                         source_address=dict(type='str', required=False))
                     ),
+                    bfd=dict(type='dict', required=False, options=dict(
+                        enable=dict(type='str', required=False, choices=['on', 'off']),
+                        detect_multiplier=dict(type='int', required=False),
+                        min_rx_interval=dict(type='int', required=False),
+                        min_tx_interval=dict(type='int', required=False)
+                    )),
                     address_family=dict(type='dict', required=False, options=dict(
                         ipv4_unicast=dict(type='dict', required=False, options=dict(
                             enable=dict(type='str', required=False, choices=['on', 'off']),
