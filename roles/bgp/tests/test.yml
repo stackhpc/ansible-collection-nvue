@@ -1,7 +1,0 @@
----
-
-- name: Test BGP role
-  hosts: localhost
-  remote_user: root
-  roles:
-    - bgp
