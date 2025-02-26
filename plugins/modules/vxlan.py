@@ -66,6 +66,7 @@ options:
                     - 'off'
             source:
                 description: Source address.
+                required: false
                 type: dict
                 suboptions:
                     address:
@@ -73,6 +74,46 @@ options:
                                      This is the default.
                         required: false
                         type: str
+            encapsulation:
+                description: VxLAN encapsulation options.
+                required: false
+                type: dict
+                suboptions:
+                    dscp:
+                        description: DSCP action for outer packet during encapsulation.
+                        required: false
+                        type: dict
+                        suboptions:
+                            action:
+                                description: DSCP encapsulation action.
+                                required: false
+                                type: str
+                                choices:
+                                    - 'derive'
+                                    - 'copy'
+                                    - 'set'
+                            value:
+                                description: Configured DSCP value to put in outer Vxlan packet.
+                                required: false
+                                type: str
+            decapsulation:
+                description: VxLAN decapsulation options.
+                required: false
+                type: dict
+                suboptions:
+                    dscp:
+                        description: DSCP action for outer packet during decapsulation.
+                        required: false
+                        type: dict
+                        suboptions:
+                            action:
+                                description: DSCP decapsulation action.
+                                required: false
+                                type: str
+                                choices:
+                                    - 'derive'
+                                    - 'copy'
+                                    - 'preserve'
             mlag:
                 description: VxLAN specific MLAG address.
                 type: dict
@@ -170,6 +211,17 @@ def main():
         arp_nd_suppress=dict(type='str', required=False, choices=['on', 'off']),
         source=dict(type='dict', required=False, options=dict(
             address=dict(type="str", required=False)
+        )),
+        encapsulation=dict(type='dict', required=False, options=dict(
+            dscp=dict(type='dict', required=False, options=dict(
+                action=dict(type='str', required=False, choices=['derive', 'copy', 'set']),
+                value=dict(type="str", required=False)
+            ))
+        )),
+        decapsulation=dict(type='dict', required=False, options=dict(
+            dscp=dict(type='dict', required=False, options=dict(
+                action=dict(type='str', required=False, choices=['derive', 'copy', 'preserve'])
+            ))
         )),
         mlag=dict(type='dict', required=False, options=dict(
             shared_address=dict(type="str", required=False)

@@ -2,8 +2,8 @@
     "docs": "https://docs.ansible.com/ansible-core/2.16/dev_guide/testing/sanity/yamllint.html", 
     "results": [
         {
-            "message": "The test `ansible-test sanity --test yamllint` [[explain](https://docs.ansible.com/ansible-core/2.16/dev_guide/testing/sanity/yamllint.html)] failed with 2 errors:", 
-            "output": "roles/bgp/tasks/main.yml:221:15: colons: too many spaces before colon\nroles/bgp/tasks/main.yml:253:15: colons: too many spaces before colon"
+            "message": "The test `ansible-test sanity --test yamllint` [[explain](https://docs.ansible.com/ansible-core/2.16/dev_guide/testing/sanity/yamllint.html)] failed with 1 error:", 
+            "output": "plugins/modules/vxlan.py:221:27: python-syntax-error: '(' was never closed (<unknown>, line 221)"
         }
     ], 
     "verified": false

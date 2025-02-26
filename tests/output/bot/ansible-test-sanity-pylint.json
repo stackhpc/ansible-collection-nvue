@@ -3,7 +3,7 @@
     "results": [
         {
             "message": "The test `ansible-test sanity --test pylint` [[explain](https://docs.ansible.com/ansible-core/2.16/dev_guide/testing/sanity/pylint.html)] failed with 1 error:", 
-            "output": "plugins/modules/vrf.py:868:30: syntax-error: Parsing failed: 'invalid syntax. Perhaps you forgot a comma? (<unknown>, line 868)'"
+            "output": "plugins/modules/vxlan.py:221:27: syntax-error: Parsing failed: ''(' was never closed (<unknown>, line 221)'"
         }
     ], 
     "verified": false
