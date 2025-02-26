@@ -180,7 +180,7 @@
       lo:
         ip:
           address:
-            10.184.176.12/32: {}
+            172.16.176.12/32: {}
         type: loopback
       swp1,9-10,25-59,61,63:
         link:
@@ -223,11 +223,11 @@
       vlan10:
         ip:
           address:
-            10.184.177.3/24: {}
+            172.16.177.3/24: {}
           vrf: OOB
           vrr:
             address:
-              10.184.177.1/24: {}
+              172.16.177.1/24: {}
         vlan: 10
       vlan10,20,25,30,40,50:
         ip:
@@ -239,10 +239,10 @@
       vlan20:
         ip:
           address:
-            10.184.178.3/24: {}
+            172.16.178.3/24: {}
           vrr:
             address:
-              10.184.178.1/24: {}
+              172.16.178.1/24: {}
         vlan: 20
       vlan20,25,30,40:
         ip:
@@ -258,18 +258,18 @@
       vlan30:
         ip:
           address:
-            10.184.179.3/24: {}
+            172.16.179.3/24: {}
           vrr:
             address:
-              10.184.179.1/24: {}
+              172.16.179.1/24: {}
         vlan: 30
       vlan40:
         ip:
           address:
-            10.184.180.3/24: {}
+            172.16.180.3/24: {}
           vrr:
             address:
-              10.184.180.1/24: {}
+              172.16.180.1/24: {}
         vlan: 40
       vlan50:
         ip:
@@ -282,13 +282,19 @@
         vlan: 50
     nve:
       vxlan:
+        decapsulation:
+          dscp:
+            action: preserve
         enable: on
+        encapsulation:
+          dscp:
+            action: copy
         flooding:
           enable: on
           head-end-replication:
-            10.184.176.11: {}
+            172.16.176.11: {}
         source:
-          address: 10.184.176.12
+          address: 172.16.176.12
     qos:
       roce:
         enable: on
@@ -302,7 +308,7 @@
       bgp:
         autonomous-system: 4260394788
         enable: on
-        router-id: 10.184.176.12
+        router-id: 172.16.176.12
       policy:
         community-list:
           '11':
@@ -324,101 +330,101 @@
               '10':
                 action: permit
                 match:
-                  10.184.176.6/32:
+                  172.16.176.6/32:
                     max-prefix-len: 32
           CONSOL_LOCAL_IF:
             rule:
               '10':
                 action: permit
                 match:
-                  10.184.176.4/32:
+                  172.16.176.4/32:
                     max-prefix-len: 32
               '20':
                 action: permit
                 match:
-                  10.184.178.3/32:
+                  172.16.178.3/32:
                     max-prefix-len: 32
               '30':
                 action: permit
                 match:
-                  10.184.179.3/32:
+                  172.16.179.3/32:
                     max-prefix-len: 32
               '40':
                 action: permit
                 match:
-                  10.184.180.3/32:
+                  172.16.180.3/32:
                     max-prefix-len: 32
           CONSOL_PREFIXES:
             rule:
               '10':
                 action: permit
                 match:
-                  10.184.178.0/24:
+                  172.16.178.0/24:
                     max-prefix-len: 32
               '20':
                 action: permit
                 match:
-                  10.184.179.0/24:
+                  172.16.179.0/24:
                     max-prefix-len: 32
               '30':
                 action: permit
                 match:
-                  10.184.180.0/24:
+                  172.16.180.0/24:
                     max-prefix-len: 32
               '40':
                 action: permit
                 match:
-                  10.184.176.4/32:
+                  172.16.176.4/32:
                     max-prefix-len: 32
           ERA_PREFIXES:
             rule:
               '10':
                 action: permit
                 match:
-                  10.184.176.0/21:
+                  172.16.176.0/21:
                     max-prefix-len: 24
               '20':
                 action: permit
                 match:
-                  10.184.176.0/24:
+                  172.16.176.0/24:
                     max-prefix-len: 32
           LOCAL_OOB_LOOPBACK:
             rule:
               '10':
                 action: permit
                 match:
-                  10.184.176.2/32:
+                  172.16.176.2/32:
                     max-prefix-len: 32
           OOB_LOCAL_IF:
             rule:
               '10':
                 action: permit
                 match:
-                  10.184.176.2/32:
+                  172.16.176.2/32:
                     max-prefix-len: 32
               '20':
                 action: permit
                 match:
-                  10.184.177.3/32:
+                  172.16.177.3/32:
                     max-prefix-len: 32
           OOB_PREFIXES:
             rule:
               '10':
                 action: permit
                 match:
-                  10.184.177.0/24:
+                  172.16.177.0/24:
                     max-prefix-len: 32
               '20':
                 action: permit
                 match:
-                  10.184.176.2/32:
+                  172.16.176.2/32:
                     max-prefix-len: 32
           VTEP_PREFIXES:
             rule:
               '5':
                 action: permit
                 match:
-                  10.184.176.8/29:
+                  172.16.176.8/29:
                     max-prefix-len: 32
         route-map:
           BLOCK_VTEPS:
@@ -585,17 +591,17 @@
       hostname: core-02
       message:
         post-login: |
-          ######################################################################                                                                              ###############
-          #                     You are successfully logged in to: core-02                                                                                                  #
-          ######################################################################                                                                              ###############
+          #####################################################################################
+          #                     You are successfully logged in to: core-02                    #
+          #####################################################################################
         pre-login: |
-          ######################################################################                                                                              ###############
-          #  Welcome to NVIDIA Cumulus VX (TM)                                                                                                                              #
-          #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance d                                                                              esigned       #
-          #  for experiencing, testing and prototyping NVIDIA Cumulus'"'"' lates                                                                              t technology. #
-          #  For any questions or technical support, visit our community site at                                                                              :             #
-          #  https://www.nvidia.com/en-us/support                                                                                                                           #
-          ######################################################################                                                                              ###############
+          #####################################################################################
+          #  Welcome to NVIDIA Cumulus VX (TM)                                                #
+          #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed       #
+          #  for experiencing, testing and prototyping NVIDIA Cumulus'"'"' latest technology. #
+          #  For any questions or technical support, visit our community site at:             #
+          #  https://www.nvidia.com/en-us/support                                             #
+          #####################################################################################
       reboot:
         mode: cold
       ssh-server:
@@ -619,7 +625,7 @@
         loopback:
           ip:
             address:
-              10.184.176.6/32: {}
+              172.16.176.6/32: {}
         router:
           bgp:
             address-family:
@@ -648,25 +654,25 @@
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp61s1:
                 peer-group: underlay-esl-external
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp63s0:
                 peer-group: underlay-esl-external
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp63s1:
                 peer-group: underlay-esl-external
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
             peer-group:
               underlay-esl-external:
                 address-family:
@@ -676,9 +682,9 @@
                       outbound:
                         route-map: OUTBOUND_ERA_PREFIXES
                 remote-as: external
-            rd: 10.184.176.12:5004
+            rd: 172.16.176.12:5004
             route-export: {}
-            router-id: 10.184.176.12
+            router-id: 172.16.176.12
       CONSOL:
         evpn:
           enable: on
@@ -688,7 +694,7 @@
         loopback:
           ip:
             address:
-              10.184.176.4/32: {}
+              172.16.176.4/32: {}
         router:
           bgp:
             address-family:
@@ -710,10 +716,10 @@
                 enable: on
             autonomous-system: 4260394788
             enable: on
-            rd: 10.184.176.12:5002
+            rd: 172.16.176.12:5002
             route-export: {}
             route-import: {}
-            router-id: 10.184.176.12
+            router-id: 172.16.176.12
       GPU:
         evpn:
           enable: on
@@ -739,8 +745,8 @@
                 enable: on
             autonomous-system: 4260394788
             enable: on
-            rd: 10.184.176.12:5003
-            router-id: 10.184.176.12
+            rd: 172.16.176.12:5003
+            router-id: 172.16.176.12
       OOB:
         evpn:
           enable: on
@@ -750,7 +756,7 @@
         loopback:
           ip:
             address:
-              10.184.176.2/32: {}
+              172.16.176.2/32: {}
         router:
           bgp:
             address-family:
@@ -772,8 +778,8 @@
                 enable: on
             autonomous-system: 4260394788
             enable: on
-            rd: 10.184.176.12:5001
-            router-id: 10.184.176.12
+            rd: 172.16.176.12:5001
+            router-id: 172.16.176.12
       default:
         router:
           bgp:
@@ -792,201 +798,200 @@
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp28:
                 peer-group: underlay
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp29:
                 peer-group: underlay
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp30:
                 peer-group: underlay
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp31:
                 peer-group: underlay
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp32:
                 peer-group: underlay
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp33:
                 peer-group: underlay
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp34:
                 peer-group: underlay
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp35:
                 peer-group: underlay
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp36:
                 peer-group: underlay
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp37:
                 peer-group: underlay
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp38:
                 peer-group: underlay
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp39:
                 peer-group: underlay
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp40:
                 peer-group: underlay
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp41:
                 peer-group: underlay
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp42:
                 peer-group: underlay
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp43:
                 peer-group: underlay
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp44:
                 peer-group: underlay
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp45:
                 peer-group: underlay
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp46:
                 peer-group: underlay
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp47:
                 peer-group: underlay
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp48:
                 peer-group: underlay
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp49:
                 peer-group: underlay
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp50:
                 peer-group: underlay
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp51:
                 peer-group: underlay
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp52:
                 peer-group: underlay
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp53:
                 peer-group: underlay
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp54:
                 peer-group: underlay
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp55:
                 peer-group: underlay
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp56:
                 peer-group: underlay
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp57:
                 peer-group: underlay
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
               swp58:
                 peer-group: underlay
                 ttl-security:
                   hops: 1
                 type: unnumbered
-                update-source: 10.184.176.12
+                update-source: 172.16.176.12
             peer-group:
               underlay:
                 address-family:
                   l2vpn-evpn:
                     enable: on
                 bfd:
-                  min-rx-interval: 330
-                  min-tx-interval: 330
+                  enable: on
                 remote-as: internal
               underlay-esl-external:
                 address-family:
@@ -996,6 +1001,5 @@
                       outbound:
                         route-map: OUTBOUND_ERA_PREFIXES
                 bfd:
-                  min-rx-interval: 330
-                  min-tx-interval: 330
+                  enable: on
                 remote-as: external
