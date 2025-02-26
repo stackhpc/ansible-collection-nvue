@@ -231,6 +231,12 @@
             enable: 'on'
             head_end_replication: 
               - id: '{{ nve_vxlan.her }}'
+          encapsulation:
+            dscp:
+              action: 'copy'
+          decapsulation:
+            dscp:
+              action: 'preserve'
    
     - name: Set evpn
       nvidia.nvue.evpn:
@@ -518,8 +524,7 @@
                         enable: 'on'
                     remote_as: internal
                     bfd:
-                      min_rx_interval: 330
-                      min_tx_interval: 330
+                      enable: 'on'
                   - id: 'underlay-esl-external'
                     address_family:
                       ipv4_unicast:
@@ -529,8 +534,7 @@
                             route_map: 'OUTBOUND_ERA_PREFIXES'
                     remote_as: 'external'
                     bfd:
-                      min_rx_interval: 330
-                      min_tx_interval: 330
+                      enable: 'on'
     
     - name: Add interfaces to default vrf
       nvidia.nvue.vrf:
