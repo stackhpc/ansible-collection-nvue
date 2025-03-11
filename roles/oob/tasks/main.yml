@@ -85,7 +85,7 @@
         router:
           static:
             - id: '0.0.0.0/0'
-              address-family: ipv4-unicast
+              address_family: ipv4-unicast
               via:
                 - id: '{{ static_route }}'
                   type: ipv4-address
