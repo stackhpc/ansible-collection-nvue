@@ -5,8 +5,26 @@
       - isc-dhcp-server
     state: present
 
-- name: Configure DHCP
+- name: Configure DHCP hosts
   ansible.builtin.template:
-    src: dhcp.j2
+    src: hosts.j2
     dest: /etc/dhcp/dhcpd.hosts
+  notify: restart dhcp
+
+- name: Configure DHCP
+  ansible.builtin.blockinfile:
+    block: |
+      # OOB Management subnet
+      shared-network LOCAL-NET{
+      subnet 192.168.200.0 netmask 255.255.255.0 {
+      range 192.168.200.110 192.168.200.150;
+      option domain-name-servers 192.168.200.1;
+      option domain-name "era-simulation";
+      option ntp-servers 192.168.200.1;
+      }
+      }
+
+      include "/etc/dhcp/dhcpd.hosts"; 
+    path: /etc/dhcp/dhcpd.conf
+    backup: yes
   notify: restart dhcp

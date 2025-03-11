@@ -1,11 +1,8 @@
-# OOB Management subnet
-shared-network LOCAL-NET{
-subnet 192.168.200.0 netmask 255.255.255.0 {
-range 192.168.200.110 192.168.200.150;
-option domain-name-servers 192.168.200.1;
-option domain-name "era-simulation";
-option ntp-servers 192.168.200.1;
+group{
+  option domain-name-servers 192.168.200.1;
+  option domain-name "era-simulation";
+  option routers 192.168.200.1;
+{% for host in groups.dhcp_config %}
+host {{ host }} {hardware ethernet {{ devices[host].mac }}; fixed-address {{ devices[host].eth0_ip }}; option host-name "{{ host }}"; }
+{% endfor %}
 }
-}
-
-include "/etc/dhcp/dhcpd.hosts";
