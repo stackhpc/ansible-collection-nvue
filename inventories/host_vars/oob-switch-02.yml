@@ -6,4 +6,4 @@ post_login_message: |
                 #               You are successfully logged in to: oob-switch-02                    #
                 #####################################################################################
 vlan_config:
-  - { id: 'vlan10', ip: '10.184.177.11/24', vlan: '10'}
+  - { id: 'vlan10', ip: '172.16.177.11/24', vlan: '10'}

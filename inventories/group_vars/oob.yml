@@ -67,4 +67,4 @@ bond_interfaces:
 
 oob_access: 10
 
-static_route: '10.184.177.1'
+static_route: '172.16.177.1'
