@@ -1,11 +1,4 @@
 ---
-- name: Configure OOB switch
-  hosts: oob
-  gather_facts: false
-  roles:
-    - { role: oob, tags: ["oob"] }
-  become: true
-
 - name: Configure DHCP
   hosts: dhcp-oob
   gather_facts: false
@@ -19,6 +12,33 @@
   roles:
     - { role: dns, tags: ["dns"] }
   become: true
+
+- name: Wait for DHCP IP assignments
+  hosts: servers
+  gather_facts: false
+  tasks:
+    - wait_for:
+        host: "{{ inventory_hostname }}"
+        port: 22
+        sleep: 60     # check every 24 hours
+        timeout: 300  # exit after 7 days
+      delegate_to: localhost
+
+- name: Set hostnames
+  hosts: servers
+  gather_facts: false
+  become: true
+  tasks:
+  - ansible.builtin.hostname:
+      name: '{{ inventory_hostname }}'
+
+- name: Set hostname on localhost
+  hosts: localhost
+  gather_facts: false
+  become: true
+  tasks:
+  - ansible.builtin.hostname:
+      name: 'oob-server-01'
 
 - name: Setup ERA configuration on switches
   hosts: core

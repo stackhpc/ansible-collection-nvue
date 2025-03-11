@@ -4,9 +4,9 @@ network:
   ethernets:
     ens9:
       dhcp4: no
-    ens10:
-      dhcp4: no
     ens11:
+      dhcp4: no
+    ens10:
       dhcp4: no
       addresses: 
         - {{ devices[inventory_hostname].gpu_ip1 }}

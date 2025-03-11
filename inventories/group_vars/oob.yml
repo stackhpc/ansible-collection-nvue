@@ -7,6 +7,8 @@ pre_login_message: |
                 #  For any questions or technical support, visit our community site at:             #
                 #  https://www.nvidia.com/en-us/support                                             #
                 #####################################################################################
+timezone: 'Etc/Zulu'
+
 interfaces_up:
   - 'swp1'
   - 'swp2'

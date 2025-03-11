@@ -1,7 +1,53 @@
 ---
-- name: Push interface configuration to the oob-switch
-  ansible.builtin.template:
-    src: interfaces.j2
-    dest: /etc/network/interfaces.d/bridge-untagged
-    mode: 0644
-  notify: restart network
+- name: Create new revision
+  nvidia.nvue.config:
+    state: new
+  register: revision
+
+- name: Dump revision
+  ansible.builtin.debug:
+    msg: '{{ revision.revid }}'
+
+- name: Set system settings
+  nvidia.nvue.system:
+    state: merged
+    revid: '{{ revision.revid }}'
+    data:
+      hostname: '{{ hostname }}'
+      timezone: '{{ timezone }}'
+      login_message:
+        post_login: '{{ post_login_message }}'
+        pre_login: '{{ pre_login_message }}'
+        
+- name: Set interfaces
+  nvidia.nvue.interface:
+    state: merged
+    revid: '{{ revision.revid }}'
+    data:
+      - id: '{{ item }}'
+        link:
+          state:
+            - id: 'up'
+        type: 'swp'
+  loop: "{{ interfaces_up }}"
+      
+- name: Apply new revision
+  nvidia.nvue.config:
+    state: apply
+    revid: '{{ revision.revid }}'
+    force: true
+    wait: 10
+  register: revision
+
+- name: Dump previous output
+  ansible.builtin.debug:
+    msg: '{{ revision }}'
+
+- name: Get the current config
+  nvidia.nvue.api:
+    operation: get
+  register: output
+
+- name: Print current config
+  ansible.builtin.debug:
+    msg: "{{ output }}"
