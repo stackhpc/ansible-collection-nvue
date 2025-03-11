@@ -3,7 +3,7 @@ common:
   gpu_network: 192.168.110.0/24
   gpu_gateway: 192.168.110.1
   gpu_vlan: 50
-  cpu_network: 192.168.110.0/24
+  cpu_network: 172.16.178.0/24
   cpu_gateway: 172.16.178.1
   cpu_vlan: 20
   ss_network: 172.16.179.0/24

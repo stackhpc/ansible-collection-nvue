@@ -13,9 +13,25 @@
     - { role: dns, tags: ["dns"] }
   become: true
 
+- name: Pause and wait for DHCP IP assignments
+  hosts: localhost
+  gather_facts: false
+  tasks:
+  - ansible.builtin.pause:
+      minutes: 120
+
 - name: Set hostnames
   hosts: servers
   gather_facts: false
+  become: true
   tasks:
-  - hostname:
+  - ansible.builtin.hostname:
       name: '{{ inventory_hostname }}'
+
+- name: Set hostname on localhost
+  hosts: localhost
+  gather_facts: false
+  become: true
+  tasks:
+  - ansible.builtin.hostname:
+      name: 'oob-server-01'
