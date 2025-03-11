@@ -50,8 +50,9 @@
     revid: '{{ revision.revid }}'
     data:
       - id: 'spine_bond'
-        member:
-          - id: '{{ item }}'
+        bond:
+          member:
+            - id: '{{ item }}'
         link:
           state:
             - id: 'up'
