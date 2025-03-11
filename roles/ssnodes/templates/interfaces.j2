@@ -2,19 +2,19 @@ network:
   version: 2
   renderer: networkd
   ethernets:
-    enp26s0f0np0:
+    ens9:
       dhcp4: no
-    enp156s0f0np0:
+    ens10:
       dhcp4: no
-    enp60s0f0np0:
+    ens11:
       dhcp4: no
-    enp188s0f0np0:
+    ens12:
       dhcp4: no
   bonds:
     bond0:
       interfaces:
-        - enp26s0f0np0
-        - enp156s0f0np0
+        - ens9
+        - ens11
       addresses:
         - {{ devices[inventory_hostname].bond_ip1 }}
       routes:
@@ -28,8 +28,8 @@ network:
         mii-monitor-interval: 100
     bond1:
       interfaces:
-        - enp60s0f0np0
-        - enp188s0f0np0
+        - ens10
+        - ens12
       addresses:
         - {{ devices[inventory_hostname].bond_ip2 }}
       routes:

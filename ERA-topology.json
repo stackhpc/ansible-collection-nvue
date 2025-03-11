@@ -351,7 +351,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp60s0f0np0",
+                    "interface": "ens10",
                     "node": "su-01-node-03",
                     "mac": "48:b0:2d:46:e0:ac",
                     "network_pci": null
@@ -365,7 +365,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp60s0f0np0",
+                    "interface": "ens10",
                     "node": "su-01-node-04",
                     "mac": "48:b0:2d:a5:05:2a",
                     "network_pci": null
@@ -379,7 +379,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp26s0f0np0",
+                    "interface": "ens9",
                     "node": "su-01-node-01",
                     "mac": "48:b0:2d:d2:54:d2",
                     "network_pci": null
@@ -393,7 +393,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp26s0f0np0",
+                    "interface": "ens9",
                     "node": "su-01-node-02",
                     "mac": "48:b0:2d:2f:e4:f1",
                     "network_pci": null
@@ -407,7 +407,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp26s0f0np0",
+                    "interface": "ens9",
                     "node": "su-01-node-03",
                     "mac": "48:b0:2d:6f:f3:4b",
                     "network_pci": null
@@ -421,7 +421,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp26s0f0np0",
+                    "interface": "ens9",
                     "node": "su-01-node-04",
                     "mac": "48:b0:2d:5f:2c:84",
                     "network_pci": null
@@ -435,7 +435,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp26s0f0np0",
+                    "interface": "ens9",
                     "node": "support-01",
                     "mac": "48:b0:2d:1c:0e:dc",
                     "network_pci": null
@@ -449,7 +449,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp26s0f0np0",
+                    "interface": "ens9",
                     "node": "support-02",
                     "mac": "48:b0:2d:b2:03:19",
                     "network_pci": null
@@ -463,7 +463,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp60s0f0np0",
+                    "interface": "ens10",
                     "node": "support-01",
                     "mac": "48:b0:2d:04:0d:03",
                     "network_pci": null
@@ -477,7 +477,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp60s0f0np0",
+                    "interface": "ens10",
                     "node": "support-02",
                     "mac": "48:b0:2d:38:08:f1",
                     "network_pci": null
@@ -491,7 +491,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp26s0f0np0",
+                    "interface": "ens9",
                     "node": "storage-01",
                     "mac": "48:b0:2d:d7:79:f3",
                     "network_pci": null
@@ -505,7 +505,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp26s0f0np0",
+                    "interface": "ens9",
                     "node": "storage-02",
                     "mac": "48:b0:2d:8d:d2:ae",
                     "network_pci": null
@@ -519,7 +519,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp60s0f0np0",
+                    "interface": "ens10",
                     "node": "storage-01",
                     "mac": "48:b0:2d:11:cb:79",
                     "network_pci": null
@@ -533,7 +533,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp60s0f0np0",
+                    "interface": "ens10",
                     "node": "storage-02",
                     "mac": "48:b0:2d:b5:11:91",
                     "network_pci": null
@@ -1079,7 +1079,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp60s0f0np0",
+                    "interface": "ens10",
                     "node": "su-01-node-01",
                     "mac": "48:b0:2d:ec:10:d7",
                     "network_pci": null
@@ -1093,7 +1093,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp60s0f0np0",
+                    "interface": "ens10",
                     "node": "su-01-node-02",
                     "mac": "48:b0:2d:85:8b:ae",
                     "network_pci": null
@@ -1121,7 +1121,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp188s0f0np0",
+                    "interface": "ens12",
                     "node": "su-01-node-03",
                     "mac": "48:b0:2d:39:f5:0d",
                     "network_pci": null
@@ -1135,7 +1135,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp188s0f0np0",
+                    "interface": "ens12",
                     "node": "su-01-node-04",
                     "mac": "48:b0:2d:97:9b:96",
                     "network_pci": null
@@ -1149,7 +1149,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp156s0f0np0",
+                    "interface": "ens11",
                     "node": "su-01-node-01",
                     "mac": "48:b0:2d:be:af:e4",
                     "network_pci": null
@@ -1163,7 +1163,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp156s0f0np0",
+                    "interface": "ens11",
                     "node": "su-01-node-02",
                     "mac": "48:b0:2d:08:10:81",
                     "network_pci": null
@@ -1177,7 +1177,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp156s0f0np0",
+                    "interface": "ens11",
                     "node": "su-01-node-03",
                     "mac": "48:b0:2d:cb:79:99",
                     "network_pci": null
@@ -1191,7 +1191,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp156s0f0np0",
+                    "interface": "ens11",
                     "node": "su-01-node-04",
                     "mac": "48:b0:2d:f1:d2:20",
                     "network_pci": null
@@ -1205,7 +1205,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp156s0f0np0",
+                    "interface": "ens11",
                     "node": "support-01",
                     "mac": "48:b0:2d:c0:29:05",
                     "network_pci": null
@@ -1219,7 +1219,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp156s0f0np0",
+                    "interface": "ens11",
                     "node": "support-02",
                     "mac": "48:b0:2d:3a:56:4e",
                     "network_pci": null
@@ -1233,7 +1233,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp188s0f0np0",
+                    "interface": "ens12",
                     "node": "support-01",
                     "mac": "48:b0:2d:8e:63:7b",
                     "network_pci": null
@@ -1247,7 +1247,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp188s0f0np0",
+                    "interface": "ens12",
                     "node": "support-02",
                     "mac": "48:b0:2d:59:3e:f2",
                     "network_pci": null
@@ -1261,7 +1261,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp156s0f0np0",
+                    "interface": "ens11",
                     "node": "storage-01",
                     "mac": "48:b0:2d:3c:cb:86",
                     "network_pci": null
@@ -1275,7 +1275,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp156s0f0np0",
+                    "interface": "ens11",
                     "node": "storage-02",
                     "mac": "48:b0:2d:3f:31:d9",
                     "network_pci": null
@@ -1289,7 +1289,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp188s0f0np0",
+                    "interface": "ens12",
                     "node": "storage-01",
                     "mac": "48:b0:2d:ae:18:11",
                     "network_pci": null
@@ -1303,7 +1303,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp188s0f0np0",
+                    "interface": "ens12",
                     "node": "storage-02",
                     "mac": "48:b0:2d:5f:7b:c7",
                     "network_pci": null
@@ -1401,7 +1401,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp188s0f0np0",
+                    "interface": "ens12",
                     "node": "su-01-node-01",
                     "mac": "48:b0:2d:0f:fa:e2",
                     "network_pci": null
@@ -1415,7 +1415,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp188s0f0np0",
+                    "interface": "ens12",
                     "node": "su-01-node-02",
                     "mac": "48:b0:2d:b3:16:8e",
                     "network_pci": null
@@ -1443,7 +1443,7 @@
                     "network_pci": null
                 },
                 {
-                    "interface": "enp26s0f0np0",
+                    "interface": "ens9",
                     "node": "dhcp-edge",
                     "mac": "48:b0:2d:44:3e:c7",
                     "network_pci": null

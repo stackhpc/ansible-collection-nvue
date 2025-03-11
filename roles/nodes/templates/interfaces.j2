@@ -2,18 +2,18 @@ network:
   version: 2
   renderer: networkd
   ethernets:
-    enp26s0f0np0:
+    ens9:
       dhcp4: no
-    enp156s0f0np0:
+    ens10:
       dhcp4: no
-    enp60s0f0np0:
+    ens11:
       dhcp4: no
       addresses: 
         - {{ devices[inventory_hostname].gpu_ip1 }}
       routes:
         - to: {{ common.gpu_network }}
           via: {{ common.gpu_gateway }}
-    enp188s0f0np0:
+    ens12:
       dhcp4: no
       addresses: 
         - {{ devices[inventory_hostname].gpu_ip2 }}
@@ -23,8 +23,8 @@ network:
   bonds:
     bond0:
       interfaces:
-        - enp26s0f0np0
-        - enp156s0f0np0
+        - ens9
+        - ens11
       addresses:
         - {{ devices[inventory_hostname].bond_ip }}
       routes:
