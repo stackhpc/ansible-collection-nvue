@@ -1,0 +1,5 @@
+auto bridge-untagged
+iface bridge-untagged
+    address {{ devices[inventory_hostname].eth0_ip }}/24
+    bridge-ports glob swp1-15
+    post-up ip r add default via 192.168.200.1

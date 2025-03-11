@@ -1,0 +1,12 @@
+---
+- name: Package installs
+  apt:
+    pkg:
+      - isc-dhcp-server
+    state: present
+
+- name: Configure DHCP
+  ansible.builtin.template:
+    src: dhcp.j2
+    dest: /etc/dhcp/dhcpd.hosts
+  notify: restart dhcp

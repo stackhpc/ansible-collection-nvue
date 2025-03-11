@@ -1,0 +1,38 @@
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    enp26s0f0np0:
+      dhcp4: no
+    enp156s0f0np0:
+      dhcp4: no
+    enp60s0f0np0:
+      dhcp4: no
+      addresses: 
+        - {{ devices[inventory_hostname].gpu_ip1 }}
+      routes:
+        - to: {{ common.gpu_network }}
+          via: {{ common.gpu_gateway }}
+    enp188s0f0np0:
+      dhcp4: no
+      addresses: 
+        - {{ devices[inventory_hostname].gpu_ip2 }}
+      routes:
+        - to: {{ common.gpu_network }}
+          via: {{ common.gpu_gateway }}
+  bonds:
+    bond0:
+      interfaces:
+        - enp26s0f0np0
+        - enp156s0f0np0
+      addresses:
+        - {{ devices[inventory_hostname].bond_ip }}
+      routes:
+        - to: {{ common.cpu_network }}
+          via: {{ common.cpu_gateway }}
+      nameservers:
+        addresses: [8.8.8.8, 8.8.4.4]
+      parameters:
+        mode: 802.3ad
+        lacp-rate: fast
+        mii-monitor-interval: 100

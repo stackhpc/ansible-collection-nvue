@@ -1,0 +1,7 @@
+---
+- name: Push interface configuration to the oob-switch
+  ansible.builtin.template:
+    src: interfaces.j2
+    dest: /etc/network/interfaces.d/bridge-untagged
+    mode: 0644
+  notify: restart network

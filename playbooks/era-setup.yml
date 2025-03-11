@@ -1,0 +1,21 @@
+---
+- name: Configure OOB switch
+  hosts: oob
+  gather_facts: false
+  roles:
+    - { role: oob, tags: ["oob"] }
+  become: true
+
+- name: Configure DHCP
+  hosts: dhcp-oob
+  gather_facts: false
+  roles:
+    - { role: dhcp, tags: ["dhcp"] }
+  become: true
+
+- name: Create DNS entries
+  hosts: localhost
+  gather_facts: false
+  roles:
+    - { role: dns, tags: ["dns"] }
+  become: true

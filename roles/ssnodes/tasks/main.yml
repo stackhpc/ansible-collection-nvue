@@ -1,0 +1,7 @@
+---
+- name: Push interface configuration to the nodes
+  ansible.builtin.template:
+    src: interfaces.j2
+    dest: /etc/netplan/10-netcfg.yaml
+    mode: 0644
+  notify: netplan apply
