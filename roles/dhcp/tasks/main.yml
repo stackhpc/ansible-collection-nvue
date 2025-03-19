@@ -14,7 +14,7 @@
 
 - name: Copy SSH key to ZTP endpoint
   copy:
-    src: ~/.ssh/id_rsa.pub
+    src: /home/ubuntu/.ssh/id_rsa.pub
     dest: /var/www/html/authorized_keys
 
 - name: Configure ZTP script
