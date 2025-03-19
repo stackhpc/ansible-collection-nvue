@@ -43,6 +43,43 @@ cumulus@cumulus:~$ nv config apply -y
 
 Repeat these steps on `oob-switch-02` as well.
 
+### oob-server-01
+
+Login to the `oob-server-01` using the default credentials:
+
+```
+username: ubuntu
+password: nvidia
+```
+
+Run the below commands to disable IPv6 and enable routing:
+
+```
+ubuntu@ubuntu:~$ sudo nano /etc/sysctl.conf
+net.ipv6.conf.all.disable_ipv6 = 1
+net.ipv6.conf.default.disable_ipv6 = 1
+net.ipv6.conf.lo.disable_ipv6 = 1
+net.ipv4.ip_forward = 1
+net.ipv6.conf.all.forwarding = 1
+
+ubuntu@ubuntu:~$ sudo sysctl -p
+```
+
+Setup static IP address:
+
+```
+ubuntu@ubuntu:~$ sudo nano /etc/netplan/01-config.yaml
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    eth1:
+      dhcp4: no
+      addresses:
+        - 192.168.200.1/24
+ubuntu@ubuntu:~$ sudo netplan apply
+```
+
 ### dhcp-oob
 
 Login to the `dhcp-oob` using the default credentials:
@@ -82,44 +119,7 @@ network:
 ubuntu@ubuntu:~$ sudo netplan apply
 ```
 
-### oob-server-01
-
-Login to the `oob-server-01` using the default credentials:
-
-```
-username: ubuntu
-password: nvidia
-```
-
-Run the below commands to disable IPv6 and enable routing:
-
-```
-ubuntu@ubuntu:~$ sudo nano /etc/sysctl.conf
-net.ipv6.conf.all.disable_ipv6 = 1
-net.ipv6.conf.default.disable_ipv6 = 1
-net.ipv6.conf.lo.disable_ipv6 = 1
-net.ipv4.ip_forward = 1
-net.ipv6.conf.all.forwarding = 1
-
-ubuntu@ubuntu:~$ sudo sysctl -p
-```
-
-Setup static IP address:
-
-```
-ubuntu@ubuntu:~$ sudo nano /etc/netplan/01-config.yaml
-network:
-  version: 2
-  renderer: networkd
-  ethernets:
-    eth1:
-      dhcp4: no
-      addresses:
-        - 192.168.200.1/24
-ubuntu@ubuntu:~$ sudo netplan apply
-```
-
-## Setting up the configuration using Ansible
+## Setting up the configuration using Ansible on oob-server-01
 
 Install Ansible:
 
