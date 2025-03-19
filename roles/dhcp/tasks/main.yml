@@ -12,8 +12,9 @@
     creates: ~/.ssh/id_rsa
 
 - name: Copy SSH key to ZTP endpoint
-  copy: ~/.ssh/id_rsa.pub
-  dest: /var/www/html/authorized_keys
+  copy:
+    src: ~/.ssh/id_rsa.pub
+    dest: /var/www/html/authorized_keys
 
 - name: Configure ZTP script
   copy:
