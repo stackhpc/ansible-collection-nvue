@@ -10,11 +10,13 @@
   command: ssh-keygen -t rsa -b 4096 -C "ztp-user@era-simulation" -N "" -f ~/.ssh/id_rsa
   args:
     creates: ~/.ssh/id_rsa
+  become: false
 
 - name: Copy SSH key to ZTP endpoint
   copy:
-    src: /root/.ssh/id_rsa.pub
+    src: ~/.ssh/id_rsa.pub
     dest: /var/www/html/authorized_keys
+  become: false
 
 - name: Configure ZTP script
   copy:
