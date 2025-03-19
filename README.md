@@ -134,6 +134,14 @@ Ensure that you have the NVIDIA NVUE Ansible collection installed on the OOB ser
 ubuntu@ubuntu:~$ ansible-galaxy collection install nvidia.nvue
 ```
 
+Pull this git repo to use it for configuring the setup:
+
+```
+ubuntu@ubuntu:~$ git clone https://gitlab.com/nvidia-networking/systems-engineering/nvue.git
+ubuntu@ubuntu:~$ cd nvue
+ubuntu@ubuntu:~$ git checkout era-config
+```
+
 To configure the switches and the nodes, run the playbook as shown below:
 
 ```
