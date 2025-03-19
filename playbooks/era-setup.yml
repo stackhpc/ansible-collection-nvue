@@ -32,10 +32,11 @@
   - ansible.builtin.hostname:
       name: '{{ inventory_hostname }}'
 
-- name: Set hostname on localhost
-  hosts: localhost
-  gather_facts: false
-  become: true
-  tasks:
-  - ansible.builtin.hostname:
-      name: 'oob-server-01'
+
+#- name: Set hostname on localhost
+#  hosts: localhost
+#  gather_facts: false
+#  become: true
+#  tasks:
+#  - ansible.builtin.hostname:
+#      name: 'oob-server-01'
