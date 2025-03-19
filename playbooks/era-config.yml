@@ -20,8 +20,8 @@
     - wait_for:
         host: "{{ inventory_hostname }}"
         port: 22
-        sleep: 60     # check every 24 hours
-        timeout: 300  # exit after 7 days
+        sleep: 60     # check every 1 minute
+        timeout: 300  # exit after 5 minutes 
       delegate_to: localhost
 
 - name: Set hostnames

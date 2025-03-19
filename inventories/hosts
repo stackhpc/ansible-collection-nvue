@@ -47,8 +47,7 @@ dhcp
 dhcp-edge
 
 [dhcp_config:children]
-core
-edge
+switches
 nodes
 ssnodes
 
