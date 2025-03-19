@@ -42,7 +42,7 @@
       option domain-name-servers 192.168.200.1;
       option domain-name "era-simulation";
       option ntp-servers 192.168.200.1;
-      option cumulus-provision-url "http://192.168.200.251/ztp.sh";
+      option cumulus-provision-url "http://192.168.200.252/ztp.sh";
       }
       }
 
