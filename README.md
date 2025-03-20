@@ -33,15 +33,16 @@ New password:
 Retype new password:
 ```
 
-Once you login, run the following commands to setup the out-of-band management network:
+Once you login, run the following commands to setup the out-of-band management network. Use the files correspondign to each file in the `oob-switch-config` directory.
 
 ```
-cumulus@cumulus:~$ nv set interface swp1-64 bridge domain br_default
-cumulus@cumulus:~$ nv set bridge domain br_default untagged 1
+cumulus@cumulus:~$ vi nvue.yaml
+<paste the contents of oob-switch-01.yaml>
+cumulus@cumulus:~$ nv config patch nvue.yaml
 cumulus@cumulus:~$ nv config apply -y
 ```
 
-Repeat these steps on `oob-switch-02` as well.
+Repeat these steps on `oob-switch-02` as well. Use the `oob-switch-02.yaml` configuration file.
 
 ### oob-server-01
 
