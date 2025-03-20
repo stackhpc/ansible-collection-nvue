@@ -1,0 +1,1005 @@
+- header:
+    model: vx
+    nvue-api-version: nvue_v1
+    rev-id: 1.0
+    version: Cumulus Linux 5.12.1
+- set:
+    bridge:
+      domain:
+        br_default:
+          type: vlan-aware
+          vlan:
+            '10':
+              vni:
+                '4010': {}
+            '20':
+              vni:
+                '4020': {}
+            '25':
+              vni:
+                '4025': {}
+            '30':
+              vni:
+                '4030': {}
+            '40':
+              vni:
+                '4040': {}
+            '50':
+              vni:
+                '4050': {}
+    evpn:
+      enable: on
+      multihoming:
+        enable: on
+    interface:
+      bond1s0:
+        bond:
+          member:
+            swp1s0: {}
+        evpn:
+          multihoming:
+            segment:
+              local-id: 10
+      bond1s0-3:
+        bridge:
+          domain:
+            br_default:
+              access: 20
+      bond1s0-3,bond25s0-3,bond26s0-3:
+        bond:
+          lacp-bypass: on
+      bond1s0-3,bond25s0-3,bond26s0-3,bond59s0-1:
+        evpn:
+          multihoming:
+            segment:
+              enable: on
+              mac-address: 44:38:39:FF:00:AA
+        type: bond
+      bond1s1:
+        bond:
+          member:
+            swp1s1: {}
+        evpn:
+          multihoming:
+            segment:
+              local-id: 11
+      bond1s2:
+        bond:
+          member:
+            swp1s2: {}
+        evpn:
+          multihoming:
+            segment:
+              local-id: 12
+      bond1s3:
+        bond:
+          member:
+            swp1s3: {}
+        evpn:
+          multihoming:
+            segment:
+              local-id: 13
+      bond25s0:
+        bond:
+          member:
+            swp25s0: {}
+        evpn:
+          multihoming:
+            segment:
+              local-id: 250
+      bond25s0-3,bond26s0-3:
+        bridge:
+          domain:
+            br_default:
+              untagged: 20
+              vlan:
+                '30': {}
+      bond25s1:
+        bond:
+          member:
+            swp25s1: {}
+        evpn:
+          multihoming:
+            segment:
+              local-id: 251
+      bond25s2:
+        bond:
+          member:
+            swp25s2: {}
+        evpn:
+          multihoming:
+            segment:
+              local-id: 252
+      bond25s3:
+        bond:
+          member:
+            swp25s3: {}
+        evpn:
+          multihoming:
+            segment:
+              local-id: 253
+      bond26s0:
+        bond:
+          member:
+            swp26s0: {}
+        evpn:
+          multihoming:
+            segment:
+              local-id: 260
+      bond26s1:
+        bond:
+          member:
+            swp26s1: {}
+        evpn:
+          multihoming:
+            segment:
+              local-id: 261
+      bond26s2:
+        bond:
+          member:
+            swp26s2: {}
+        evpn:
+          multihoming:
+            segment:
+              local-id: 262
+      bond26s3:
+        bond:
+          member:
+            swp26s3: {}
+        evpn:
+          multihoming:
+            segment:
+              local-id: 263
+      bond59s0:
+        bond:
+          member:
+            swp59s0: {}
+        evpn:
+          multihoming:
+            segment:
+              local-id: 590
+      bond59s0-1:
+        bridge:
+          domain:
+            br_default:
+              access: 10
+      bond59s1:
+        bond:
+          member:
+            swp59s1: {}
+        evpn:
+          multihoming:
+            segment:
+              local-id: 591
+      eth0:
+        ip:
+          address:
+            dhcp: {}
+          vrf: mgmt
+        type: eth
+      lo:
+        ip:
+          address:
+            172.16.176.11/32: {}
+        type: loopback
+      swp1,9-10,25-59,61,63:
+        link:
+          state:
+            up: {}
+      swp1,9-10,25-59,61,63,swp10s0-1,swp61s0-1,swp63s0-1,swp9s0-1:
+        type: swp
+      swp1,25-26:
+        link:
+          breakout:
+            4x:
+              lanes-per-port: '2'
+      swp9-10:
+        link:
+          breakout:
+            2x:
+              lanes-per-port: '4'
+      swp10s0-1,swp9s0-1:
+        bridge:
+          domain:
+            br_default:
+              access: 50
+        qos:
+          pfc-watchdog:
+            state: enable
+      swp27-58:
+        description: ISL to other core switch
+        evpn:
+          multihoming:
+            uplink: on
+      swp59,61,63:
+        link:
+          breakout:
+            8x:
+              lanes-per-port: '1'
+      swp61s0-1,swp63s0-1:
+        description: Edge uplinks
+        ip:
+          vrf: COMMON
+      vlan10:
+        ip:
+          address:
+            172.16.177.2/24: {}
+          vrf: OOB
+          vrr:
+            address:
+              172.16.177.1/24: {}
+        vlan: 10
+      vlan10,20,25,30,40,50:
+        ip:
+          vrr:
+            enable: on
+            state:
+              up: {}
+        type: svi
+      vlan20:
+        ip:
+          address:
+            172.16.178.2/24: {}
+          vrr:
+            address:
+              172.16.178.1/24: {}
+        vlan: 20
+      vlan20,25,30,40:
+        ip:
+          vrf: CONSOL
+      vlan25:
+        ip:
+          address:
+            192.168.120.2/24: {}
+          vrr:
+            address:
+              192.168.120.1/24: {}
+        vlan: 25
+      vlan30:
+        ip:
+          address:
+            172.16.179.2/24: {}
+          vrr:
+            address:
+              172.16.179.1/24: {}
+        vlan: 30
+      vlan40:
+        ip:
+          address:
+            172.16.180.2/24: {}
+          vrr:
+            address:
+              172.16.180.1/24: {}
+        vlan: 40
+      vlan50:
+        ip:
+          address:
+            192.168.110.2/24: {}
+          vrf: GPU
+          vrr:
+            address:
+              192.168.110.1/24: {}
+        vlan: 50
+    nve:
+      vxlan:
+        decapsulation:
+          dscp:
+            action: preserve
+        enable: on
+        encapsulation:
+          dscp:
+            action: copy
+        flooding:
+          enable: on
+          head-end-replication:
+            172.16.176.12: {}
+        source:
+          address: 172.16.176.11
+    qos:
+      roce:
+        enable: on
+        mode: lossless
+      traffic-pool:
+        default-lossy:
+          memory-percent: 10
+        roce-lossless:
+          memory-percent: 90
+    router:
+      bgp:
+        autonomous-system: 4260394788
+        enable: on
+        router-id: 172.16.176.11
+      policy:
+        community-list:
+          '11':
+            rule:
+              '100':
+                action: permit
+                community:
+                  11:11: {}
+        prefix-list:
+          ALL_PREFIXES:
+            rule:
+              '10':
+                action: permit
+                match:
+                  0.0.0.0/0:
+                    max-prefix-len: 32
+          COMMON_LOCAL_IF:
+            rule:
+              '10':
+                action: permit
+                match:
+                  172.16.176.5/32:
+                    max-prefix-len: 32
+          CONSOL_LOCAL_IF:
+            rule:
+              '10':
+                action: permit
+                match:
+                  172.16.176.3/32:
+                    max-prefix-len: 32
+              '20':
+                action: permit
+                match:
+                  172.16.178.2/32:
+                    max-prefix-len: 32
+              '30':
+                action: permit
+                match:
+                  172.16.179.2/32:
+                    max-prefix-len: 32
+              '40':
+                action: permit
+                match:
+                  172.16.180.2/32:
+                    max-prefix-len: 32
+          CONSOL_PREFIXES:
+            rule:
+              '10':
+                action: permit
+                match:
+                  172.16.178.0/24:
+                    max-prefix-len: 32
+              '20':
+                action: permit
+                match:
+                  172.16.179.0/24:
+                    max-prefix-len: 32
+              '30':
+                action: permit
+                match:
+                  172.16.180.0/24:
+                    max-prefix-len: 32
+              '40':
+                action: permit
+                match:
+                  172.16.176.3/32:
+                    max-prefix-len: 32
+          ERA_PREFIXES:
+            rule:
+              '10':
+                action: permit
+                match:
+                  172.16.176.0/21:
+                    max-prefix-len: 24
+              '20':
+                action: permit
+                match:
+                  172.16.176.0/24:
+                    max-prefix-len: 32
+          LOCAL_OOB_LOOPBACK:
+            rule:
+              '10':
+                action: permit
+                match:
+                  172.16.176.1/32:
+                    max-prefix-len: 32
+          OOB_LOCAL_IF:
+            rule:
+              '10':
+                action: permit
+                match:
+                  172.16.176.1/32:
+                    max-prefix-len: 32
+              '20':
+                action: permit
+                match:
+                  172.16.177.2/32:
+                    max-prefix-len: 32
+          OOB_PREFIXES:
+            rule:
+              '10':
+                action: permit
+                match:
+                  172.16.177.0/24:
+                    max-prefix-len: 32
+              '20':
+                action: permit
+                match:
+                  172.16.176.1/32:
+                    max-prefix-len: 32
+          VTEP_PREFIXES:
+            rule:
+              '5':
+                action: permit
+                match:
+                  172.16.176.8/29:
+                    max-prefix-len: 32
+        route-map:
+          BLOCK_VTEPS:
+            rule:
+              '10':
+                action:
+                  deny: {}
+                match:
+                  ip-prefix-list: VTEP_PREFIXES
+                  type: ipv4
+              '20':
+                action:
+                  permit: {}
+                match:
+                  ip-prefix-list: ALL_PREFIXES
+                  type: ipv4
+          COMMON_FILTER:
+            rule:
+              '10':
+                action:
+                  deny: {}
+                match:
+                  ip-prefix-list: COMMON_LOCAL_IF
+                  type: ipv4
+              '20':
+                action:
+                  permit: {}
+                set:
+                  community:
+                    11:11: {}
+          CONSOL_FILTER:
+            rule:
+              '5':
+                action:
+                  deny: {}
+                match:
+                  community-list: '11'
+              '10':
+                action:
+                  deny: {}
+                match:
+                  ip-prefix-list: OOB_PREFIXES
+                  type: ipv4
+              '15':
+                action:
+                  deny: {}
+                match:
+                  ip-prefix-list: CONSOL_LOCAL_IF
+                  type: ipv4
+              '20':
+                action:
+                  permit: {}
+                match:
+                  ip-prefix-list: ALL_PREFIXES
+                  type: ipv4
+          OOB_FILTER:
+            rule:
+              '5':
+                action:
+                  deny: {}
+                match:
+                  community-list: '11'
+              '10':
+                action:
+                  deny: {}
+                match:
+                  ip-prefix-list: CONSOL_PREFIXES
+                  type: ipv4
+              '15':
+                action:
+                  deny: {}
+                match:
+                  ip-prefix-list: OOB_LOCAL_IF
+                  type: ipv4
+              '20':
+                action:
+                  permit: {}
+                match:
+                  ip-prefix-list: ALL_PREFIXES
+                  type: ipv4
+          OUTBOUND_ERA_PREFIXES:
+            rule:
+              '10':
+                action:
+                  permit: {}
+                match:
+                  ip-prefix-list: ERA_PREFIXES
+                  type: ipv4
+      vrr:
+        enable: on
+    service:
+      dhcp-relay:
+        COMMON:
+          interface:
+            swp61s0: {}
+            swp61s1: {}
+            swp63s0: {}
+            swp63s1: {}
+            vlan3004_l3: {}
+          server:
+            10.184.115.196: {}
+            10.184.115.212: {}
+        OOB:
+          interface:
+            vlan10: {}
+            vlan3001_l3: {}
+          server:
+            10.184.115.196: {}
+            10.184.115.212: {}
+      ntp:
+        mgmt:
+          server:
+            0.cumulusnetworks.pool.ntp.org: {}
+            1.cumulusnetworks.pool.ntp.org: {}
+            2.cumulusnetworks.pool.ntp.org: {}
+            3.cumulusnetworks.pool.ntp.org: {}
+    system:
+      aaa:
+        class:
+          nvapply:
+            action: allow
+            command-path:
+              /:
+                permission: all
+          nvshow:
+            action: allow
+            command-path:
+              /:
+                permission: ro
+          sudo:
+            action: allow
+            command-path:
+              /:
+                permission: all
+        role:
+          nvue-admin:
+            class:
+              nvapply: {}
+          nvue-monitor:
+            class:
+              nvshow: {}
+          system-admin:
+            class:
+              nvapply: {}
+              sudo: {}
+        user:
+          cumulus:
+            full-name: cumulus,,,
+            hashed-password: '*'
+            role: system-admin
+      api:
+        state: enabled
+      config:
+        auto-save:
+          state: enabled
+      control-plane:
+        acl:
+          acl-default-dos:
+            inbound: {}
+          acl-default-whitelist:
+            inbound: {}
+      global:
+        anycast-mac: 44:38:39:ff:00:ff
+      hostname: core-01
+      message:
+        post-login: |
+          ######################################################################                                                                              ###############
+          #                     You are successfully logged in to: core-01                                                                                                  #
+          ######################################################################                                                                              ###############
+        pre-login: |
+          ######################################################################                                                                              ###############
+          #  Welcome to NVIDIA Cumulus VX (TM)                                                                                                                              #
+          #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance d                                                                              esigned       #
+          #  for experiencing, testing and prototyping NVIDIA Cumulus'"'"' lates                                                                              t technology. #
+          #  For any questions or technical support, visit our community site at                                                                              :             #
+          #  https://www.nvidia.com/en-us/support                                                                                                                           #
+          ######################################################################                                                                              ###############
+      reboot:
+        mode: cold
+      ssh-server:
+        state: enabled
+      timezone: Etc/Zulu
+      wjh:
+        channel:
+          forwarding:
+            trigger:
+              l2: {}
+              l3: {}
+              tunnel: {}
+        enable: on
+    vrf:
+      COMMON:
+        evpn:
+          enable: on
+          vlan: 3004
+          vni:
+            '5004': {}
+        loopback:
+          ip:
+            address:
+              172.16.176.5/32: {}
+        router:
+          bgp:
+            address-family:
+              ipv4-unicast:
+                enable: on
+                redistribute:
+                  connected:
+                    enable: on
+                route-export:
+                  to-evpn:
+                    enable: on
+                route-import:
+                  from-vrf:
+                    enable: on
+                    list:
+                      CONSOL: {}
+                      OOB: {}
+                    route-map: COMMON_FILTER
+              l2vpn-evpn:
+                enable: on
+            autonomous-system: 4260394788
+            enable: on
+            neighbor:
+              swp61s0:
+                peer-group: underlay-esl-external
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp61s1:
+                peer-group: underlay-esl-external
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp63s0:
+                peer-group: underlay-esl-external
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp63s1:
+                peer-group: underlay-esl-external
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+            peer-group:
+              underlay-esl-external:
+                address-family:
+                  ipv4-unicast:
+                    enable: on
+                    policy:
+                      outbound:
+                        route-map: OUTBOUND_ERA_PREFIXES
+                remote-as: external
+            rd: 172.16.176.11:5004
+            route-export: {}
+            router-id: 172.16.176.11
+      CONSOL:
+        evpn:
+          enable: on
+          vlan: 3002
+          vni:
+            '5002': {}
+        loopback:
+          ip:
+            address:
+              172.16.176.3/32: {}
+        router:
+          bgp:
+            address-family:
+              ipv4-unicast:
+                enable: on
+                redistribute:
+                  connected:
+                    enable: on
+                route-export:
+                  to-evpn:
+                    enable: on
+                route-import:
+                  from-vrf:
+                    enable: on
+                    list:
+                      COMMON: {}
+                    route-map: CONSOL_FILTER
+              l2vpn-evpn:
+                enable: on
+            autonomous-system: 4260394788
+            enable: on
+            rd: 172.16.176.11:5002
+            route-export: {}
+            route-import: {}
+            router-id: 172.16.176.11
+      GPU:
+        evpn:
+          enable: on
+          vlan: 3003
+          vni:
+            '5003': {}
+        loopback:
+          ip:
+            address:
+              192.168.111.5/32: {}
+        router:
+          bgp:
+            address-family:
+              ipv4-unicast:
+                enable: on
+                redistribute:
+                  connected:
+                    enable: on
+                route-export:
+                  to-evpn:
+                    enable: on
+              l2vpn-evpn:
+                enable: on
+            autonomous-system: 4260394788
+            enable: on
+            rd: 172.16.176.11:5003
+            router-id: 172.16.176.11
+      OOB:
+        evpn:
+          enable: on
+          vlan: 3001
+          vni:
+            '5001': {}
+        loopback:
+          ip:
+            address:
+              172.16.176.1/32: {}
+        router:
+          bgp:
+            address-family:
+              ipv4-unicast:
+                enable: on
+                redistribute:
+                  connected:
+                    enable: on
+                route-export:
+                  to-evpn:
+                    enable: on
+                route-import:
+                  from-vrf:
+                    enable: on
+                    list:
+                      COMMON: {}
+                    route-map: OOB_FILTER
+              l2vpn-evpn:
+                enable: on
+            autonomous-system: 4260394788
+            enable: on
+            rd: 172.16.176.11:5001
+            router-id: 172.16.176.11
+      default:
+        router:
+          bgp:
+            address-family:
+              ipv4-unicast:
+                enable: on
+                redistribute:
+                  connected:
+                    enable: on
+              l2vpn-evpn:
+                enable: on
+            enable: on
+            neighbor:
+              swp27:
+                peer-group: underlay
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp28:
+                peer-group: underlay
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp29:
+                peer-group: underlay
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp30:
+                peer-group: underlay
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp31:
+                peer-group: underlay
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp32:
+                peer-group: underlay
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp33:
+                peer-group: underlay
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp34:
+                peer-group: underlay
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp35:
+                peer-group: underlay
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp36:
+                peer-group: underlay
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp37:
+                peer-group: underlay
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp38:
+                peer-group: underlay
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp39:
+                peer-group: underlay
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp40:
+                peer-group: underlay
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp41:
+                peer-group: underlay
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp42:
+                peer-group: underlay
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp43:
+                peer-group: underlay
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp44:
+                peer-group: underlay
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp45:
+                peer-group: underlay
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp46:
+                peer-group: underlay
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp47:
+                peer-group: underlay
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp48:
+                peer-group: underlay
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp49:
+                peer-group: underlay
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp50:
+                peer-group: underlay
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp51:
+                peer-group: underlay
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp52:
+                peer-group: underlay
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp53:
+                peer-group: underlay
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp54:
+                peer-group: underlay
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp55:
+                peer-group: underlay
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp56:
+                peer-group: underlay
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp57:
+                peer-group: underlay
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+              swp58:
+                peer-group: underlay
+                ttl-security:
+                  hops: 1
+                type: unnumbered
+                update-source: 172.16.176.11
+            peer-group:
+              underlay:
+                address-family:
+                  l2vpn-evpn:
+                    enable: on
+                bfd:
+                  enable: on
+                remote-as: internal
+              underlay-esl-external:
+                address-family:
+                  ipv4-unicast:
+                    enable: on
+                    policy:
+                      outbound:
+                        route-map: OUTBOUND_ERA_PREFIXES
+                bfd:
+                  enable: on
+                remote-as: external
