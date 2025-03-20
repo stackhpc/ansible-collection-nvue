@@ -71,3 +71,7 @@ devices:
     mac: 44:38:39:22:AA:13
   dhcp-oob:
     eth0_ip: 192.168.200.252
+  oob-switch-01:
+    eth0_ip: 192.168.200.2
+  oob-switch-02:
+    eth0_ip: 192.168.200.3
