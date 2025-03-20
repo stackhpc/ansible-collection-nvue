@@ -276,5 +276,5 @@ bgp_asn: 4260394788
 anycast_mac: '44:38:39:ff:00:ff'
 
 dhcp_relay:
-  - { id: 'COMMON', interface: ['swp61s0', 'swp61s1', 'swp63s0', 'swp63s1', 'vlan3004_l3'], server: ['10.184.115.196', '10.184.115.212'] }
-  - { id: 'OOB', interface: ['vlan10', 'vlan3001_l3'], server: ['10.184.115.196', '10.184.115.212'] }
+  - { id: 'COMMON', interface: ['swp61s0', 'swp61s1', 'swp63s0', 'swp63s1', 'vlan3004_l3'], server: ['192.168.200.2', '192.168.200.3'] }
+  - { id: 'OOB', interface: ['vlan10', 'vlan3001_l3'], server: ['192.168.200.2', '192.168.200.3'] }
