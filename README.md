@@ -146,7 +146,7 @@ ubuntu@ubuntu:~$ git checkout era-config
 To configure the switches and the nodes, run the playbook as shown below:
 
 ```
-ubuntu@ubuntu:~$ ansible-playbook playbooks/era-config.yaml -i inventories/hosts
+ubuntu@ubuntu:~$ ansible-playbook playbooks/era-config.yml -i inventories/hosts
 ```
 
 ## Setting up the configuration using configuration files
