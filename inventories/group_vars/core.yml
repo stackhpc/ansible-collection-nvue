@@ -65,6 +65,34 @@ bond_config:
   - { id: 'bond1s1', segmentid: 11, member: 'swp1s1' }
   - { id: 'bond1s2', segmentid: 12, member: 'swp1s2' }
   - { id: 'bond1s3', segmentid: 13, member: 'swp1s3' }
+  - { id: 'bond2s0', segmentid: 20, member: 'swp2s0' }
+  - { id: 'bond2s1', segmentid: 21, member: 'swp2s1' }
+  - { id: 'bond2s2', segmentid: 22, member: 'swp2s2' }
+  - { id: 'bond2s3', segmentid: 23, member: 'swp2s3' }
+  - { id: 'bond3s0', segmentid: 30, member: 'swp3s0' }
+  - { id: 'bond3s1', segmentid: 31, member: 'swp3s1' }
+  - { id: 'bond3s2', segmentid: 32, member: 'swp3s2' }
+  - { id: 'bond3s3', segmentid: 33, member: 'swp3s3' }
+  - { id: 'bond4s0', segmentid: 40, member: 'swp4s0' }
+  - { id: 'bond4s1', segmentid: 41, member: 'swp4s1' }
+  - { id: 'bond4s2', segmentid: 42, member: 'swp4s2' }
+  - { id: 'bond4s3', segmentid: 43, member: 'swp4s3' }
+  - { id: 'bond5s0', segmentid: 50, member: 'swp5s0' }
+  - { id: 'bond5s1', segmentid: 51, member: 'swp5s1' }
+  - { id: 'bond5s2', segmentid: 52, member: 'swp5s2' }
+  - { id: 'bond5s3', segmentid: 53, member: 'swp5s3' }
+  - { id: 'bond6s0', segmentid: 60, member: 'swp6s0' }
+  - { id: 'bond6s1', segmentid: 61, member: 'swp6s1' }
+  - { id: 'bond6s2', segmentid: 62, member: 'swp6s2' }
+  - { id: 'bond6s3', segmentid: 63, member: 'swp6s3' }
+  - { id: 'bond7s0', segmentid: 70, member: 'swp7s0' }
+  - { id: 'bond7s1', segmentid: 71, member: 'swp7s1' }
+  - { id: 'bond7s2', segmentid: 72, member: 'swp7s2' }
+  - { id: 'bond7s3', segmentid: 73, member: 'swp7s3' }
+  - { id: 'bond8s0', segmentid: 80, member: 'swp8s0' }
+  - { id: 'bond8s1', segmentid: 81, member: 'swp8s1' }
+  - { id: 'bond8s2', segmentid: 82, member: 'swp8s2' }
+  - { id: 'bond8s3', segmentid: 83, member: 'swp8s3' }
   - { id: 'bond25s0', segmentid: 250, member: 'swp25s0' }
   - { id: 'bond25s1', segmentid: 251, member: 'swp25s1' }
   - { id: 'bond25s2', segmentid: 252, member: 'swp25s2' }
@@ -78,10 +106,31 @@ bond_config:
 
 breakout_config:
   - { id: 'swp1', breakout: '4x', lanes: 2 }
-  - { id: 'swp25', breakout: '4x', lanes: 2 }
-  - { id: 'swp26', breakout: '4x', lanes: 2 }
+  - { id: 'swp2', breakout: '4x', lanes: 2 }
+  - { id: 'swp3', breakout: '4x', lanes: 2 }
+  - { id: 'swp4', breakout: '4x', lanes: 2 }
+  - { id: 'swp5', breakout: '4x', lanes: 2 }
+  - { id: 'swp6', breakout: '4x', lanes: 2 }
+  - { id: 'swp7', breakout: '4x', lanes: 2 }
+  - { id: 'swp8', breakout: '4x', lanes: 2 }
   - { id: 'swp9', breakout: '2x', lanes: 4 }
   - { id: 'swp10', breakout: '2x', lanes: 4 }
+  - { id: 'swp11', breakout: '2x', lanes: 4 }
+  - { id: 'swp13', breakout: '2x', lanes: 4 }
+  - { id: 'swp14', breakout: '2x', lanes: 4 }
+  - { id: 'swp12', breakout: '2x', lanes: 4 }
+  - { id: 'swp15', breakout: '2x', lanes: 4 }
+  - { id: 'swp16', breakout: '2x', lanes: 4 }
+  - { id: 'swp17', breakout: '2x', lanes: 4 }
+  - { id: 'swp18', breakout: '2x', lanes: 4 }
+  - { id: 'swp19', breakout: '2x', lanes: 4 }
+  - { id: 'swp20', breakout: '2x', lanes: 4 }
+  - { id: 'swp21', breakout: '2x', lanes: 4 }
+  - { id: 'swp22', breakout: '2x', lanes: 4 }
+  - { id: 'swp23', breakout: '2x', lanes: 4 }
+  - { id: 'swp24', breakout: '2x', lanes: 4 }
+  - { id: 'swp25', breakout: '4x', lanes: 2 }
+  - { id: 'swp26', breakout: '4x', lanes: 2 }
   - { id: 'swp59', breakout: '8x', lanes: 1 }
   - { id: 'swp61', breakout: '8x', lanes: 1 }
   - { id: 'swp63', breakout: '8x', lanes: 1 }
@@ -95,6 +144,34 @@ cpu_interfaces:
   - 'bond1s1'
   - 'bond1s2'
   - 'bond1s3'
+  - 'bond2s0'
+  - 'bond2s1'
+  - 'bond2s2'
+  - 'bond2s3'
+  - 'bond3s0'
+  - 'bond3s1'
+  - 'bond3s2'
+  - 'bond3s3'
+  - 'bond4s0'
+  - 'bond4s1'
+  - 'bond4s2'
+  - 'bond4s3'
+  - 'bond5s0'
+  - 'bond5s1'
+  - 'bond5s2'
+  - 'bond5s3'
+  - 'bond6s0'
+  - 'bond6s1'
+  - 'bond6s2'
+  - 'bond6s3'
+  - 'bond7s0'
+  - 'bond7s1'
+  - 'bond7s2'
+  - 'bond7s3'
+  - 'bond8s0'
+  - 'bond8s1'
+  - 'bond8s2'
+  - 'bond8s3'
 
 storage_support_untagged: 20
 
@@ -123,6 +200,34 @@ gpu_interfaces:
   - 'swp9s1'
   - 'swp10s0'
   - 'swp10s1'
+  - 'swp11s0'
+  - 'swp11s1'
+  - 'swp12s0'
+  - 'swp12s1'
+  - 'swp13s0'
+  - 'swp13s1'
+  - 'swp14s0'
+  - 'swp14s1'
+  - 'swp15s0'
+  - 'swp15s1'
+  - 'swp16s0'
+  - 'swp16s1'
+  - 'swp17s0'
+  - 'swp17s1'
+  - 'swp18s0'
+  - 'swp18s1'
+  - 'swp19s0'
+  - 'swp19s1'
+  - 'swp20s0'
+  - 'swp20s1'
+  - 'swp21s0'
+  - 'swp21s1'
+  - 'swp22s0'
+  - 'swp22s1'
+  - 'swp23s0'
+  - 'swp23s1'
+  - 'swp24s0'
+  - 'swp24s1'
 
 isl_interfaces:
   - 'swp27'
