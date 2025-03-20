@@ -439,24 +439,28 @@
                 update_source: '{{ bgp_routerid }}'
                 ttl_security:
                   hops: 1
+                  enable: 'on'
               - id: 'swp61s1'
                 peer_group: 'underlay-esl-external'
                 type: 'unnumbered'
                 update_source: '{{ bgp_routerid }}'
                 ttl_security:
                   hops: 1
+                  enable: 'on'
               - id: 'swp63s0'
                 peer_group: 'underlay-esl-external'
                 type: 'unnumbered'
                 update_source: '{{ bgp_routerid }}'
                 ttl_security:
                   hops: 1
+                  enable: 'on'
               - id: 'swp63s1'
                 peer_group: 'underlay-esl-external'
                 type: 'unnumbered'
                 update_source: '{{ bgp_routerid }}'
                 ttl_security:
                   hops: 1
+                  enable: 'on'
             peer_group:
               - id: 'underlay-esl-external'
                 address_family:

@@ -151,7 +151,7 @@ ubuntu@ubuntu:~$ ansible-playbook playbooks/era-config.yml -i inventories/hosts
 
 ## Setting up the configuration using configuration files
 
-You can use `nv config replace` to setup the switch configuration on each of the switches. The corresponding files can be found in the `configurations` directory.
+You can use `nv config replace` to setup the switch configuration on each of the switches. The corresponding files can be found in the `exported-configurations` directory.
 
 ```
 core-01:$ nv config replace core-01.yaml
