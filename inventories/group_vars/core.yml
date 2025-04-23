@@ -131,6 +131,23 @@ breakout_config:
   - { id: 'swp24', breakout: '2x', lanes: 4 }
   - { id: 'swp25', breakout: '4x', lanes: 2 }
   - { id: 'swp26', breakout: '4x', lanes: 2 }
+  - { id: 'swp27', breakout: '2x', lanes: 4 }
+  - { id: 'swp28', breakout: '2x', lanes: 4 }
+  - { id: 'swp28', breakout: '2x', lanes: 4 }
+  - { id: 'swp29', breakout: '2x', lanes: 4 }
+  - { id: 'swp30', breakout: '2x', lanes: 4 }
+  - { id: 'swp31', breakout: '2x', lanes: 4 }
+  - { id: 'swp32', breakout: '2x', lanes: 4 }
+  - { id: 'swp33', breakout: '2x', lanes: 4 }
+  - { id: 'swp34', breakout: '2x', lanes: 4 }
+  - { id: 'swp35', breakout: '2x', lanes: 4 }
+  - { id: 'swp36', breakout: '2x', lanes: 4 }
+  - { id: 'swp37', breakout: '2x', lanes: 4 }
+  - { id: 'swp38', breakout: '2x', lanes: 4 }
+  - { id: 'swp39', breakout: '2x', lanes: 4 }
+  - { id: 'swp40', breakout: '2x', lanes: 4 }
+  - { id: 'swp41', breakout: '2x', lanes: 4 }
+  - { id: 'swp42', breakout: '2x', lanes: 4 }
   - { id: 'swp59', breakout: '8x', lanes: 1 }
   - { id: 'swp61', breakout: '8x', lanes: 1 }
   - { id: 'swp63', breakout: '8x', lanes: 1 }
@@ -230,38 +247,38 @@ gpu_interfaces:
   - 'swp24s1'
 
 isl_interfaces:
-  - 'swp27'
-  - 'swp28'
-  - 'swp29'
-  - 'swp30'
-  - 'swp31'
-  - 'swp32'
-  - 'swp33'
-  - 'swp34'
-  - 'swp35'
-  - 'swp36'
-  - 'swp37'
-  - 'swp38'
-  - 'swp39'
-  - 'swp40'
-  - 'swp41'
-  - 'swp42'
-  - 'swp43'
-  - 'swp44'
-  - 'swp45'
-  - 'swp46'
-  - 'swp47'
-  - 'swp48'
-  - 'swp49'
-  - 'swp50'
-  - 'swp51'
-  - 'swp52'
-  - 'swp53'
-  - 'swp54'
-  - 'swp55'
-  - 'swp56'
-  - 'swp57'
-  - 'swp58'
+  - 'swp27s0'
+  - 'swp27s1'
+  - 'swp28s0'
+  - 'swp28s1'
+  - 'swp29s0'
+  - 'swp29s1'
+  - 'swp30s0'
+  - 'swp30s1'
+  - 'swp31s0'
+  - 'swp31s1'
+  - 'swp32s0'
+  - 'swp32s1'
+  - 'swp33s0'
+  - 'swp33s1'
+  - 'swp34s0'
+  - 'swp34s1'
+  - 'swp35s0'
+  - 'swp35s1'
+  - 'swp36s0'
+  - 'swp36s1'
+  - 'swp37s0'
+  - 'swp37s1'
+  - 'swp38s0'
+  - 'swp38s1'
+  - 'swp39s0'
+  - 'swp39s1'
+  - 'swp40s0'
+  - 'swp40s1'
+  - 'swp41s0'
+  - 'swp41s1'
+  - 'swp42s0'
+  - 'swp42s1'
 
 edge_interfaces:
   - 'swp61s0'
