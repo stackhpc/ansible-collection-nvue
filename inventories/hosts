@@ -36,7 +36,8 @@ timezone=Etc/UTC
 
 [servers:children]
 nodes
-ssnodes
+storage
+support
 dhcp
 
 [dhcp_config]
@@ -46,7 +47,8 @@ dhcp-edge
 core
 edge
 nodes
-ssnodes
+storage
+support
 
 [all]
 dhcp-oob 
