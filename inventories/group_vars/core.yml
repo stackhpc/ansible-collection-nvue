@@ -190,15 +190,21 @@ cpu_interfaces:
   - 'bond8s2'
   - 'bond8s3'
 
-storage_support_untagged: 20
+support_untagged: 20
 
-storage_support_vlan: 30
+support_vlan: 30
 
-storage_support_interfaces:
+support_interfaces:
   - 'bond25s0'
   - 'bond25s1'
   - 'bond25s2'
   - 'bond25s3'
+
+storage_untagged: 20
+
+storage_vlan: 40
+
+storage_interfaces:
   - 'bond26s0'
   - 'bond26s1'
   - 'bond26s2'

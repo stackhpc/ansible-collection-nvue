@@ -6,9 +6,12 @@ common:
   cpu_network: 172.16.178.0/24
   cpu_gateway: 172.16.178.1
   cpu_vlan: 20
-  ss_network: 172.16.179.0/24
-  ss_gateway: 172.16.179.1
-  ss_vlan: 30
+  support_network: 172.16.179.0/24
+  support_gateway: 172.16.179.1
+  support_vlan: 30
+  storage_gateway: 172.16.180.1
+  storage_network: 172.16.180.0/24
+  storage_vlan: 40
 devices:
   su-01-node-01:
     eth0_ip: 192.168.200.11
@@ -47,13 +50,13 @@ devices:
   storage-01:
     eth0_ip: 192.168.200.31
     mac: 44:38:39:22:AA:09
-    bond_ip1: 172.16.179.201/24
-    bond_ip2: 172.16.179.202/24
+    bond_ip1: 172.16.180.101/24
+    bond_ip2: 172.16.180.102/24
   storage-02:
     eth0_ip: 192.168.200.32
     mac: 44:38:39:22:AA:10
-    bond_ip1: 172.16.179.103/24
-    bond_ip2: 172.16.179.104/24
+    bond_ip1: 172.16.180.103/24
+    bond_ip2: 172.16.180.104/24
   core-01:
     eth0_ip: 192.168.200.5
     mac: 44:38:39:22:AA:01

@@ -18,8 +18,8 @@ network:
       addresses:
         - {{ devices[inventory_hostname].bond_ip1 }}
       routes:
-        - to: {{ common.ss_network }}
-          via: {{ common.ss_gateway }}
+        - to: {{ common.support_network }}
+          via: {{ common.support_gateway }}
       nameservers:
         addresses: [8.8.8.8, 8.8.4.4]
       parameters:
@@ -33,8 +33,8 @@ network:
       addresses:
         - {{ devices[inventory_hostname].bond_ip2 }}
       routes:
-        - to: {{ common.ss_network }}
-          via: {{ common.ss_gateway }}
+        - to: {{ common.support_network }}
+          via: {{ common.support_gateway }}
       nameservers:
         addresses: [8.8.8.8, 8.8.4.4]
       parameters:

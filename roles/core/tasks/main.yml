@@ -108,7 +108,7 @@
               - id: '{{ item.vni }}'
   loop: "{{ vlan_config }}"
 
-- name: Set Storage and support interfaces
+- name: Set Storage interfaces
   nvidia.nvue.interface:
     state: merged
     revid: '{{ revision.revid }}'
@@ -117,12 +117,28 @@
         bridge:
           domain:
             - id: 'br_default'
-              untagged: '{{ storage_support_untagged | int }}'
+              untagged: '{{ storage_untagged | int }}'
               vlan:
-                - id: '{{ storage_support_vlan }}'
+                - id: '{{ storage_vlan }}'
         bond:
           lacp_bypass: 'on'
-  loop: '{{ storage_support_interfaces }}'
+  loop: '{{ storage_interfaces }}'
+
+- name: Set support interfaces
+  nvidia.nvue.interface:
+    state: merged
+    revid: '{{ revision.revid }}'
+    data:
+      - id: '{{ item }}'
+        bridge:
+          domain:
+            - id: 'br_default'
+              untagged: '{{ support_untagged | int }}'
+              vlan:
+                - id: '{{ support_vlan }}'
+        bond:
+          lacp_bypass: 'on'
+  loop: '{{ support_interfaces }}'
 
 - name: Set OOB interfaces
   nvidia.nvue.interface:

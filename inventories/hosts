@@ -34,10 +34,6 @@ ansible_user=cumulus
 ansible_password=Cumu1usLinux!
 timezone=Etc/UTC
 
-[ssnodes:children]
-storage
-support
-
 [servers:children]
 nodes
 ssnodes

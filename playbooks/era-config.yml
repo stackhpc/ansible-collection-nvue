@@ -60,10 +60,18 @@
     - { role: lldp, tags: ["lldp"] }
   become: true
 
-- name: Setup ERA configuration on storage and support
-  hosts: ssnodes
+- name: Setup ERA configuration on storage
+  hosts: storage
   gather_facts: false
   roles:
-    - { role: ssnodes, tags: ["ssnodes"] }
+    - { role: storage, tags: ["storage"] }
+    - { role: lldp, tags: ["lldp"] }
+  become: true
+
+- name: Setup ERA configuration on support
+  hosts: support
+  gather_facts: false
+  roles:
+    - { role: support, tags: ["support"] }
     - { role: lldp, tags: ["lldp"] }
   become: true
