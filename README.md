@@ -120,6 +120,12 @@ network:
 ubuntu@ubuntu:~$ sudo netplan apply
 ```
 
+Run the update command:
+
+```
+ubuntu@ubuntu:~$ sudo apt-get update -y
+```
+
 ## Setting up the configuration using Ansible on oob-server-01
 
 Install Ansible:

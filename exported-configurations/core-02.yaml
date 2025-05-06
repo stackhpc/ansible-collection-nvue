@@ -311,13 +311,17 @@
           multihoming:
             segment:
               local-id: 250
+      bond25s0-3:
+        bridge:
+          domain:
+            br_default:
+              vlan:
+                '30': {}
       bond25s0-3,bond26s0-3:
         bridge:
           domain:
             br_default:
               untagged: 20
-              vlan:
-                '30': {}
       bond25s1:
         bond:
           member:
@@ -350,6 +354,12 @@
           multihoming:
             segment:
               local-id: 260
+      bond26s0-3:
+        bridge:
+          domain:
+            br_default:
+              vlan:
+                '40': {}
       bond26s1:
         bond:
           member:
