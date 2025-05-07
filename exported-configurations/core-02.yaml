@@ -885,30 +885,18 @@
             neighbor:
               swp61s0:
                 peer-group: underlay-esl-external
-                ttl-security:
-                  enable: on
-                  hops: 1
                 type: unnumbered
                 update-source: 172.16.176.12
               swp61s1:
                 peer-group: underlay-esl-external
-                ttl-security:
-                  enable: on
-                  hops: 1
                 type: unnumbered
                 update-source: 172.16.176.12
               swp63s0:
                 peer-group: underlay-esl-external
-                ttl-security:
-                  enable: on
-                  hops: 1
                 type: unnumbered
                 update-source: 172.16.176.12
               swp63s1:
                 peer-group: underlay-esl-external
-                ttl-security:
-                  enable: on
-                  hops: 1
                 type: unnumbered
                 update-source: 172.16.176.12
             peer-group:
