@@ -45,7 +45,7 @@
           domain:
             br_default:
               access: 20
-      bond1s0-3,bond25s0-3,bond26s0-3,bond2s0-3,bond3s0-3,bond4s0-3,bond5s0-3,bond6s0-3,bond7s0-3,bond8s0-3:
+      bond1s0-3,bond25s0-3,bond26s0-2,bond2s0-3,bond3s0-3,bond4s0-3,bond5s0-3,bond6s0-3,bond7s0-3,bond8s0-3:
         bond:
           lacp-bypass: on
       bond1s0-3,bond25s0-3,bond26s0-3,bond2s0-3,bond3s0-3,bond4s0-3,bond59s0-1,bond5s0-3,bond6s0-3,bond7s0-3,bond8s0-3:
@@ -311,13 +311,13 @@
           multihoming:
             segment:
               local-id: 250
-      bond25s0-3:
+      bond25s0-3,bond26s0:
         bridge:
           domain:
             br_default:
               vlan:
                 '30': {}
-      bond25s0-3,bond26s0-3:
+      bond25s0-3,bond26s0-2:
         bridge:
           domain:
             br_default:
@@ -354,12 +354,6 @@
           multihoming:
             segment:
               local-id: 260
-      bond26s0-3:
-        bridge:
-          domain:
-            br_default:
-              vlan:
-                '40': {}
       bond26s1:
         bond:
           member:
@@ -368,6 +362,12 @@
           multihoming:
             segment:
               local-id: 261
+      bond26s1-2:
+        bridge:
+          domain:
+            br_default:
+              vlan:
+                '40': {}
       bond26s2:
         bond:
           member:
