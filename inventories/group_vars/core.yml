@@ -199,16 +199,15 @@ support_interfaces:
   - 'bond25s1'
   - 'bond25s2'
   - 'bond25s3'
+  - 'bond26s0'
 
 storage_untagged: 20
 
 storage_vlan: 40
 
 storage_interfaces:
-  - 'bond26s0'
   - 'bond26s1'
   - 'bond26s2'
-  - 'bond26s3'
 
 oob_access: 10
 
