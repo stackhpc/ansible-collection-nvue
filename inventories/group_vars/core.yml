@@ -52,6 +52,15 @@ interfaces_up:
   - 'swp61'
   - 'swp63'
 
+interfaces_down:
+  - 'swp2'
+  - 'swp3'
+  - 'swp4'
+  - 'swp5'
+  - 'swp6'
+  - 'swp7'
+  - 'swp8'
+
 vlan_config:
   - { id: '10', vni: '4010' }
   - { id: '20', vni: '4020' }
@@ -100,7 +109,6 @@ bond_config:
   - { id: 'bond26s0', segmentid: 260, member: 'swp26s0' }
   - { id: 'bond26s1', segmentid: 261, member: 'swp26s1' }
   - { id: 'bond26s2', segmentid: 262, member: 'swp26s2' }
-  - { id: 'bond26s3', segmentid: 263, member: 'swp26s3' }
   - { id: 'bond59s0', segmentid: 590, member: 'swp59s0' }
   - { id: 'bond59s1', segmentid: 591, member: 'swp59s1' }
 

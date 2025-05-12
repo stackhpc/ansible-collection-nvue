@@ -43,7 +43,7 @@
             - id: '{{ item.1 }}'
   loop: "{{ dhcp_relay | subelements('server') }}"
         
-- name: Set interfaces
+- name: Set interfaces up
   nvidia.nvue.interface:
     state: merged
     revid: '{{ revision.revid }}'
@@ -54,6 +54,18 @@
             - id: 'up'
         type: 'swp'
   loop: "{{ interfaces_up }}"
+
+- name: Set interfaces down
+  nvidia.nvue.interface:
+    state: merged
+    revid: '{{ revision.revid }}'
+    data:
+      - id: '{{ item }}'
+        link:
+          state:
+            - id: 'down'
+        type: 'swp'
+  loop: "{{ interfaces_down }}"
 
 - name: Set loopback interface IP address
   nvidia.nvue.interface:
