@@ -148,6 +148,22 @@ breakout_config:
   - { id: 'swp40', breakout: '2x', lanes: 4 }
   - { id: 'swp41', breakout: '2x', lanes: 4 }
   - { id: 'swp42', breakout: '2x', lanes: 4 }
+  - { id: 'swp43', breakout: '2x', lanes: 4 }
+  - { id: 'swp44', breakout: '2x', lanes: 4 }
+  - { id: 'swp45', breakout: '2x', lanes: 4 }
+  - { id: 'swp46', breakout: '2x', lanes: 4 }
+  - { id: 'swp47', breakout: '2x', lanes: 4 }
+  - { id: 'swp48', breakout: '2x', lanes: 4 }
+  - { id: 'swp49', breakout: '2x', lanes: 4 }
+  - { id: 'swp50', breakout: '2x', lanes: 4 }
+  - { id: 'swp51', breakout: '2x', lanes: 4 }
+  - { id: 'swp52', breakout: '2x', lanes: 4 }
+  - { id: 'swp53', breakout: '2x', lanes: 4 }
+  - { id: 'swp54', breakout: '2x', lanes: 4 }
+  - { id: 'swp55', breakout: '2x', lanes: 4 }
+  - { id: 'swp56', breakout: '2x', lanes: 4 }
+  - { id: 'swp57', breakout: '2x', lanes: 4 }
+  - { id: 'swp58', breakout: '2x', lanes: 4 } 
   - { id: 'swp59', breakout: '8x', lanes: 1 }
   - { id: 'swp61', breakout: '8x', lanes: 1 }
   - { id: 'swp63', breakout: '8x', lanes: 1 }
