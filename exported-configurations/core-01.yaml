@@ -427,7 +427,11 @@
               lanes-per-port: '2'
       ? swp1-59,61,63,swp10s0-1,swp11s0-1,swp12s0-1,swp13s0-1,swp14s0-1,swp15s0-1,swp16s0-1,swp17s0-1,swp18s0-1,swp19s0-1,swp20s0-1,swp21s0-1,swp22s0-1,swp23s0-1,swp24s0-1,swp27s0-1,swp28s0-1,swp29s0-1,swp30s0-1,swp31s0-1,swp32s0-1,swp33s0-1,swp34s0-1,swp35s0-1,swp36s0-1,swp37s0-1,swp38s0-1,swp39s0-1,swp40s0-1,swp41s0-1,swp42s0-1,swp61s0-1,swp63s0-1,swp9s0-1
       : type: swp
-      swp9-24,27-42:
+      swp2-8:
+        link:
+          state:
+            down: {}
+      swp9-24,27-58:
         link:
           breakout:
             2x:
