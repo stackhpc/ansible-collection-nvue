@@ -105,14 +105,14 @@ message:
 from ansible.module_utils.basic import AnsibleModule
 
 
-def run_nvue_cmd(module, command, errmsg=None):
+def run_nvue_cmd(module, command, errmsg=None, accept_ret_code=(0, )):
     """Run a command, catch any nvue errors"""
     prefix = "nv "
     # Check if user passed on an "nv " while passing on the command to the module and strip it
     if command.startswith(prefix):
         command = command[len(prefix):]
     (_rc, output, _err) = module.run_command("/usr/bin/nv %s" % command)
-    if _rc or "error" in _err.lower():
+    if _rc not in accept_ret_code or "error" in _err.lower():
         msg = "\n".join((x for x in [errmsg, _err] if x))
         module.fail_json(msg=msg)
     return str(output)
@@ -153,7 +153,9 @@ def run_nvue(module):
 
     # diff = {}
     diff_cmd = "config diff"
-    diff = run_nvue_cmd(module, diff_cmd)
+    diff = run_nvue_cmd(
+        module, diff_cmd, errmsg="unable to run nv config diff", accept_ret_code=(0, 1)
+    )
 
     apply_cmd = "config apply"
     apply = module.params.get("apply")
