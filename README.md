@@ -1,4 +1,4 @@
-# NVIDIA NVUE Collection
+# NVIDIA NVUE Collection (NVIDIA Cumulus Linux only)
 
 
 [![CI](https://gitlab.com/nvidia-networking/systems-engineering/nvue/badges/main/pipeline.svg)](https://gitlab.com/nvidia-networking/systems-engineering/nvue/-/pipelines?scope=branches)
