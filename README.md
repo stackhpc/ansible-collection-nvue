@@ -3,7 +3,7 @@
 
 [![CI](https://gitlab.com/nvidia-networking/systems-engineering/nvue/badges/main/pipeline.svg)](https://gitlab.com/nvidia-networking/systems-engineering/nvue/-/pipelines?scope=branches)
 
-The NVIDIA NVUE Collection includes Ansible modules to help you interact with NVIDIA devices managed by NVUE. Currently, it includes the following modules:
+The NVIDIA NVUE Collection (Cumulus Linux only) includes Ansible modules to help you interact with NVIDIA devices running Cumulus Linux. Currently, it includes the following modules:
 
 | Module | Description |
 | ------ | ----------  |
