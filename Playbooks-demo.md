@@ -780,18 +780,562 @@ ubuntu@oob-mgmt-server:~/workshop$
 ```bash
 ubuntu@oob-mgmt-server:~/workshop$ ansible-playbook playbooks/gather-config.yml -i hosts
 
-PLAY [NVUE API] ****************************************************************
+PLAY [NVUE API] ******************************************************************************************************
 
-TASK [Get the current config] **************************************************
+TASK [Get the current config] ****************************************************************************************
+Friday 25 July 2025  18:12:10 +0000 (0:00:00.036)       0:00:00.037 ***********
 ok: [leaf01]
 
-TASK [Print current config] ****************************************************
+TASK [Print current config] ******************************************************************************************
+Friday 25 July 2025  18:12:11 +0000 (0:00:00.933)       0:00:00.970 ***********
 ok: [leaf01] =>
   msg:
     changed: false
     failed: false
     message:
-      acl: {}
+      acl:
+        acl-default-dos:
+          rule:
+            '100':
+              action:
+                recent: {}
+              match:
+                ip:
+                  connection-state:
+                    new: {}
+                  recent-list:
+                    action: set
+                    name: acl_test
+                  tcp:
+                    dest-port:
+                      '22': {}
+            '110':
+              action:
+                deny: {}
+              match:
+                ip:
+                  connection-state:
+                    new: {}
+                  recent-list:
+                    action: update
+                    hit-count: 100
+                    name: acl_test
+                    update-interval: 60
+                  tcp:
+                    dest-port:
+                      '22': {}
+            '120':
+              action:
+                deny: {}
+              match:
+                ip:
+                  hashlimit:
+                    burst: 2
+                    expire: 30000
+                    mode: src-ip
+                    name: TCPRST
+                    rate-above: 5/min
+                    source-mask: 32
+                  protocol: tcp
+                  tcp:
+                    flags:
+                      rst: {}
+                    mask:
+                      rst: {}
+            '130':
+              action:
+                deny: {}
+              match:
+                ip:
+                  connection-state:
+                    new: {}
+                  hashlimit:
+                    burst: 30
+                    expire: 30000
+                    mode: src-ip
+                    name: TCPGENERAL
+                    rate-above: 50/second
+                    source-mask: 32
+                  protocol: tcp
+            '30':
+              action:
+                permit: {}
+              match:
+                ip:
+                  connection-state:
+                    established: {}
+                    related: {}
+                  protocol: tcp
+            '40':
+              action:
+                deny: {}
+              match:
+                ip:
+                  connection-state:
+                    new: {}
+                  protocol: tcp
+                  tcp:
+                    flags:
+                      ack: {}
+                    mask:
+                      ack: {}
+                      fin: {}
+                      rst: {}
+                      syn: {}
+            '50':
+              action:
+                deny: {}
+              match:
+                ip:
+                  fragment: {}
+            '60':
+              action:
+                deny: {}
+              match:
+                ip:
+                  protocol: tcp
+                  tcp:
+                    flags:
+                      all: {}
+                    mask:
+                      all: {}
+            '70':
+              action:
+                deny: {}
+              match:
+                ip:
+                  protocol: tcp
+                  tcp:
+                    flags:
+                      none: {}
+                    mask:
+                      all: {}
+            '80':
+              action:
+                deny: {}
+              match:
+                ip:
+                  connection-state:
+                    invalid: {}
+                  protocol: tcp
+            '90':
+              action:
+                deny: {}
+              match:
+                ip:
+                  connection-state:
+                    new: {}
+                  protocol: tcp
+                  tcp:
+                    all-mss-except: 536-65535
+          type: ipv4
+        acl-default-whitelist:
+          rule:
+            '10':
+              action:
+                permit: {}
+              match:
+                ip:
+                  connection-state:
+                    established: {}
+                    new: {}
+                  protocol: tcp
+                  tcp:
+                    dest-port:
+                      bgp: {}
+            '100':
+              action:
+                permit: {}
+              match:
+                ip:
+                  connection-state:
+                    established: {}
+                    new: {}
+                  protocol: udp
+                  udp:
+                    dest-port:
+                      bfd: {}
+            '105':
+              action:
+                permit: {}
+              match:
+                ip:
+                  connection-state:
+                    established: {}
+                    new: {}
+                  protocol: udp
+                  udp:
+                    dest-port:
+                      bfd-multihop: {}
+            '110':
+              action:
+                permit: {}
+              match:
+                ip:
+                  connection-state:
+                    established: {}
+                    new: {}
+                  protocol: udp
+                  udp:
+                    dest-port:
+                      '4789': {}
+            '115':
+              action:
+                permit: {}
+              match:
+                ip:
+                  connection-state:
+                    established: {}
+                    new: {}
+                  protocol: udp
+                  udp:
+                    dest-port:
+                      '319': {}
+            '120':
+              action:
+                permit: {}
+              match:
+                ip:
+                  connection-state:
+                    established: {}
+                    new: {}
+                  protocol: udp
+                  udp:
+                    dest-port:
+                      '320': {}
+            '125':
+              action:
+                permit: {}
+              match:
+                ip:
+                  connection-state:
+                    established: {}
+                    new: {}
+                  protocol: tcp
+                  tcp:
+                    dest-port:
+                      '9339': {}
+            '130':
+              action:
+                permit: {}
+              match:
+                ip:
+                  connection-state:
+                    established: {}
+                    new: {}
+                  protocol: tcp
+                  tcp:
+                    dest-port:
+                      '31980': {}
+                      '31982': {}
+            '135':
+              action:
+                permit: {}
+              match:
+                ip:
+                  connection-state:
+                    established: {}
+                    new: {}
+                  protocol: tcp
+                  tcp:
+                    dest-port:
+                      '639': {}
+            '140':
+              action:
+                permit: {}
+              match:
+                ip:
+                  connection-state:
+                    established: {}
+                    new: {}
+                  protocol: udp
+                  udp:
+                    source-port:
+                      '53': {}
+            '145':
+              action:
+                permit: {}
+              match:
+                ip:
+                  connection-state:
+                    established: {}
+                    new: {}
+                  protocol: tcp
+                  tcp:
+                    dest-port:
+                      '9999': {}
+            '15':
+              action:
+                permit: {}
+              match:
+                ip:
+                  connection-state:
+                    established: {}
+                    new: {}
+                  protocol: tcp
+                  tcp:
+                    dest-port:
+                      ldap: {}
+            '150':
+              action:
+                permit: {}
+              match:
+                ip:
+                  protocol: ospf
+            '155':
+              action:
+                permit: {}
+              match:
+                ip:
+                  protocol: pim
+            '160':
+              action:
+                permit: {}
+              match:
+                ip:
+                  protocol: vrrp
+            '165':
+              action:
+                permit: {}
+              match:
+                ip:
+                  protocol: igmp
+            '170':
+              action:
+                permit: {}
+              match:
+                ip:
+                  protocol: icmp
+            '175':
+              action:
+                permit: {}
+              match:
+                ip:
+                  connection-state:
+                    established: {}
+                    new: {}
+                  protocol: udp
+                  udp:
+                    dest-port:
+                      clag: {}
+            '180':
+              action:
+                permit: {}
+              match:
+                ip:
+                  protocol: 47
+            '20':
+              action:
+                permit: {}
+              match:
+                ip:
+                  connection-state:
+                    established: {}
+                    new: {}
+                  protocol: tcp
+                  tcp:
+                    dest-port:
+                      '8765': {}
+            '25':
+              action:
+                permit: {}
+              match:
+                ip:
+                  connection-state:
+                    established: {}
+                    new: {}
+                  protocol: tcp
+                  tcp:
+                    dest-port:
+                      https: {}
+            '30':
+              action:
+                permit: {}
+              match:
+                ip:
+                  connection-state:
+                    established: {}
+                    new: {}
+                  protocol: tcp
+                  tcp:
+                    dest-port:
+                      clag: {}
+            '35':
+              action:
+                permit: {}
+              match:
+                ip:
+                  connection-state:
+                    established: {}
+                    new: {}
+                  protocol: tcp
+                  tcp:
+                    source-port:
+                      '49': {}
+            '40':
+              action:
+                permit: {}
+              match:
+                ip:
+                  connection-state:
+                    established: {}
+                    new: {}
+                  protocol: udp
+                  udp:
+                    dest-port:
+                      dhcp-client: {}
+            '45':
+              action:
+                permit: {}
+              match:
+                ip:
+                  connection-state:
+                    established: {}
+                    new: {}
+                  protocol: udp
+                  udp:
+                    dest-port:
+                      dhcp-server: {}
+            '5':
+              action:
+                permit: {}
+              match:
+                ip:
+                  connection-state:
+                    established: {}
+                    new: {}
+                  protocol: tcp
+                  tcp:
+                    dest-port:
+                      ssh: {}
+            '50':
+              action:
+                permit: {}
+              match:
+                ip:
+                  connection-state:
+                    established: {}
+                    new: {}
+                  protocol: udp
+                  udp:
+                    dest-port:
+                      ntp: {}
+            '55':
+              action:
+                permit: {}
+              match:
+                ip:
+                  connection-state:
+                    established: {}
+                    new: {}
+                  protocol: udp
+                  udp:
+                    dest-port:
+                      '323': {}
+            '60':
+              action:
+                permit: {}
+              match:
+                ip:
+                  connection-state:
+                    established: {}
+                    new: {}
+                  protocol: udp
+                  udp:
+                    dest-port:
+                      snmp: {}
+            '65':
+              action:
+                permit: {}
+              match:
+                ip:
+                  connection-state:
+                    established: {}
+                    new: {}
+                  protocol: udp
+                  udp:
+                    dest-port:
+                      tftp: {}
+            '70':
+              action:
+                permit: {}
+              match:
+                ip:
+                  connection-state:
+                    established: {}
+                    new: {}
+                  protocol: udp
+                  udp:
+                    dest-port:
+                      ldap: {}
+            '75':
+              action:
+                permit: {}
+              match:
+                ip:
+                  connection-state:
+                    established: {}
+                    new: {}
+                  protocol: udp
+                  udp:
+                    source-port:
+                      '1812': {}
+            '80':
+              action:
+                permit: {}
+              match:
+                ip:
+                  connection-state:
+                    established: {}
+                    new: {}
+                  protocol: udp
+                  udp:
+                    source-port:
+                      '1813': {}
+            '85':
+              action:
+                permit: {}
+              match:
+                ip:
+                  connection-state:
+                    established: {}
+                    new: {}
+                  protocol: udp
+                  udp:
+                    dest-port:
+                      '6343': {}
+            '90':
+              action:
+                permit: {}
+              match:
+                ip:
+                  connection-state:
+                    established: {}
+                    new: {}
+                  protocol: udp
+                  udp:
+                    dest-port:
+                      '6344': {}
+            '95':
+              action:
+                permit: {}
+              match:
+                ip:
+                  connection-state:
+                    established: {}
+                    new: {}
+                  protocol: udp
+                  udp:
+                    dest-port:
+                      '514': {}
+            '9999':
+              action:
+                log:
+                  level: 5
+                  log-prefix: 'IPTables-Dropped-<Domain>:'
+                  rate: 1
+              match: {}
+          type: ipv4
       bridge:
         domain:
           br_default:
@@ -822,6 +1366,11 @@ ok: [leaf01] =>
             vlan-vni-offset: 0
       evpn:
         enable: 'off'
+      header:
+        model: vx
+        nvue-api-version: nvue_v1
+        rev-id: 1.0
+        version: Cumulus Linux 5.13.0
       interface:
         eth0:
           acl: {}
@@ -839,8 +1388,6 @@ ok: [leaf01] =>
             auto-negotiate: 'on'
             duplex: full
             fec: auto
-            flap-protection:
-              enable: 'on'
             mtu: 9216
             speed: auto
             state:
@@ -848,6 +1395,8 @@ ok: [leaf01] =>
           neighbor:
             ipv4: {}
             ipv6: {}
+          sflow:
+            state: enabled
           type: eth
         lo:
           ip:
@@ -859,20 +1408,21 @@ ok: [leaf01] =>
             ipv6:
               enable: 'on'
               forward: 'on'
-            vrf: default
           neighbor:
             ipv4: {}
             ipv6: {}
           router:
-            adaptive-routing:
-              enable: 'off'
             ospf:
               enable: 'off'
             ospf6:
               enable: 'off'
             pim:
               enable: 'off'
+          sflow:
+            state: enabled
           type: loopback
+      maintenance:
+        unit: {}
       mlag:
         enable: 'off'
       nve:
@@ -933,7 +1483,7 @@ ok: [leaf01] =>
                   service-pool: '0'
                 '7':
                   service-pool: '0'
-            egress-pool:
+            egress-service-pool:
               '0':
                 memory-percent: 100
                 mode: dynamic
@@ -950,7 +1500,7 @@ ok: [leaf01] =>
                     '5': {}
                     '6': {}
                     '7': {}
-            ingress-pool:
+            ingress-service-pool:
               '0':
                 memory-percent: 100
                 mode: dynamic
@@ -1084,24 +1634,41 @@ ok: [leaf01] =>
         vrrp:
           enable: 'off'
       service:
+        control: {}
         dhcp-relay: {}
         dhcp-relay6: {}
         dhcp-server: {}
         dhcp-server6: {}
         dns: {}
         lldp:
+          application-tlv: {}
           dot1-tlv: 'off'
           lldp-med-inventory-tlv: 'off'
           mode: default
+          state: enabled
           tx-hold-multiplier: 4
           tx-interval: 30
-        ntp: {}
+        ntp:
+          mgmt:
+            listen: eth0
+            pool: {}
+            server:
+              0.cumulusnetworks.pool.ntp.org:
+                iburst: 'on'
+              1.cumulusnetworks.pool.ntp.org:
+                iburst: 'on'
+              2.cumulusnetworks.pool.ntp.org:
+                iburst: 'on'
+              3.cumulusnetworks.pool.ntp.org:
+                iburst: 'on'
         ptp:
           '1':
             acceptable-master: {}
             domain: 0
             enable: 'off'
+            ignore-source-id: 'off'
             ip-dscp: 46
+            ipv6-scope: global
             logging-level: info
             monitor:
               max-offset-threshold: 50
@@ -1129,6 +1696,7 @@ ok: [leaf01] =>
               default-itu-8275-1:
                 announce-interval: -3
                 announce-timeout: 3
+                clock-local-priority: 128
                 delay-mechanism: end-to-end
                 delay-req-interval: -4
                 domain: 24
@@ -1142,6 +1710,7 @@ ok: [leaf01] =>
               default-itu-8275-2:
                 announce-interval: 0
                 announce-timeout: 3
+                clock-local-priority: 128
                 delay-mechanism: end-to-end
                 delay-req-interval: -6
                 domain: 44
@@ -1155,11 +1724,7 @@ ok: [leaf01] =>
             servo: auto
             two-step: 'on'
             unicast-master: {}
-        snmp-server:
-          enable: 'off'
-        syslog: {}
-        telemetry:
-          enable: 'off'
+            utc-offset: disabled
       system:
         aaa:
           authentication-order: {}
@@ -1179,8 +1744,35 @@ ok: [leaf01] =>
               command-path:
                 /:
                   permission: all
+          ldap:
+            base-dn: ou=users,dc=example,dc=com
+            bind-dn: ''
+            port: 389
+            referrals: 'off'
+            scope: sub
+            server: {}
+            ssl:
+              cert-verify: enabled
+              crl-file: none
+              mode: none
+              port: 636
+              tls-ciphers: all
+            timeout-bind: 5
+            timeout-search: 5
+            version: 3
+            vrf: mgmt
           radius:
-            enable: 'off'
+            accounting:
+              send-records: all
+              state: disabled
+            debug: disabled
+            port: 1812
+            privilege-level: 15
+            require-message-authenticator: disabled
+            retransmit: 0
+            server: {}
+            timeout: 5
+            vrf: mgmt
           role:
             nvue-admin:
               class:
@@ -1193,8 +1785,31 @@ ok: [leaf01] =>
                 nvapply: {}
                 sudo: {}
           tacacs:
-            enable: 'off'
-          user: {}
+            accounting:
+              send-records: all
+              state: disabled
+            authentication:
+              mode: pap
+              per-user-homedir: 'off'
+            authorization: {}
+            debug-level: 0
+            exclude-user: {}
+            port: 49
+            server: {}
+            timeout: 5
+            vrf: mgmt
+          user:
+            cumulus:
+              full-name: cumulus,,,
+              hashed-password: '*'
+              role: system-admin
+              spiffe-id: {}
+              ssh:
+                authorized-key: {}
+                cert-auth:
+                  principals: {}
+                  state: disabled
+              state: enabled
         acl:
           mode: atomic
         api:
@@ -1202,15 +1817,23 @@ ok: [leaf01] =>
           listening-address: {}
           port: 8765
           state: enabled
+        cli:
+          pagination:
+            pager: less
+            state: disabled
         config:
           apply:
             ignore: {}
             overwrite: all
           auto-save:
-            enable: 'off'
+            state: enabled
           snippet: {}
         control-plane:
-          acl: {}
+          acl:
+            acl-default-dos:
+              inbound: {}
+            acl-default-whitelist:
+              inbound: {}
           policer:
             acl-log:
               burst: 100
@@ -1288,6 +1911,10 @@ ok: [leaf01] =>
               burst: 2000
               rate: 2000
               state: 'on'
+            sflow:
+              burst: 1000
+              rate: 1000
+              state: 'on'
             span-cpu:
               burst: 100
               rate: 100
@@ -1309,11 +1936,14 @@ ok: [leaf01] =>
           polling-interval:
             logical-interface: 5
             physical-interface: 2
+          rates:
+            load-interval: 60
         dot1x:
           dynamic-vlan: disabled
           max-stations: 6
           radius:
             server: {}
+          reauth-timeout-ignore: 'no'
           reauthentication-interval: 0
         forwarding:
           ecmp-hash:
@@ -1369,16 +1999,37 @@ ok: [leaf01] =>
                 begin: 4000
                 end: 4064
           system-mac: auto
+        gnmi-server:
+          certificate: self-signed
+          listening-address: {}
+          port: 9339
+          state: disabled
+        grpc-tunnel:
+          server: {}
         hostname: cumulus
         link:
           flap-protection:
             interval: 10
             threshold: 5
+        log:
+          component: {}
+        message:
+          post-login: |-
+            Welcome to NVIDIA Cumulus (R) Linux (R)
+            For support and online technical documentation, visit https://www.nvidia.com/en-us/support
+            The registered trademark Linux (R) is used pursuant to a sublicense from LMI, the exclusive licensee of Linus Torvalds, owner of the mark on a world-wide basis.
+          pre-login: Welcome to NVIDIA Cumulus (R) Linux (R)
+        packages:
+          repository: {}
+          use-vrf: mgmt
         port-mirror:
           session: {}
         reboot:
           mode: cold
         security:
+          encryption:
+            db:
+              state: enabled
           password-hardening:
             digits-class: enabled
             expiration: 180
@@ -1390,11 +2041,32 @@ ok: [leaf01] =>
             special-class: enabled
             state: enabled
             upper-class: enabled
+        sflow:
+          agent:
+            interface: eth0
+          collector: {}
+          dropmon: {}
+          sampling-rate:
+            default: 400
+            speed-100g: 100000
+            speed-100m: 100
+            speed-10g: 10000
+            speed-1g: 1000
+            speed-200g: 200000
+            speed-25g: 25000
+            speed-400g: 400000
+            speed-40g: 40000
+            speed-50g: 50000
+            speed-800g: 800000
+          state: disabled
+        snmp-server:
+          state: disabled
         ssh-server:
           allow-users: {}
           authentication-retries: 6
           deny-users: {}
-          inactive-timeout: 0
+          inactive-timeout: 15
+          login-record-period: 1
           login-timeout: 120
           max-sessions-per-connection: 10
           max-unauthenticated:
@@ -1402,22 +2074,164 @@ ok: [leaf01] =>
             throttle-percent: 30
             throttle-start: 10
           permit-root-login: prohibit-password
-          port: {}
+          pka-only: disabled
+          port:
+            '22': {}
           state: enabled
+          strict: enabled
+          trusted-ca-keys: {}
           vrf: {}
         synce:
           enable: 'off'
-        wjh:
+        syslog: {}
+        telemetry:
+          adaptive-routing-stats:
+            export:
+              state: disabled
+            sample-interval: 1
+          buffer-stats:
+            export:
+              state: disabled
+            sample-interval: 1
+          control-plane-stats:
+            export:
+              state: disabled
+            sample-interval: 1
           enable: 'off'
+          export:
+            otlp:
+              grpc:
+                destination: {}
+                insecure: disabled
+                port: 4317
+              state: disabled
+            vrf: default
+          hft:
+            profile:
+              standard:
+                counter:
+                  rx-byte: {}
+                  tc-occupancy: {}
+                  tx-byte: {}
+                sample-interval: 5000
+                traffic-class:
+                  '3': {}
+          histogram:
+            counter:
+              bin-min-boundary: 100000
+              histogram-size: 10000000
+              sample-interval: 1024
+            egress-buffer:
+              bin-min-boundary: 960
+              histogram-size: 12288
+              sample-interval: 1024
+            export:
+              state: disabled
+            ingress-buffer:
+              bin-min-boundary: 960
+              histogram-size: 12288
+              sample-interval: 1024
+            latency:
+              bin-min-boundary: 320
+              histogram-size: 5440
+            temporality: delta
+          interface-stats:
+            class:
+              phy:
+                state: disabled
+            egress-buffer:
+              traffic-class: {}
+            export:
+              state: disabled
+            ingress-buffer:
+              priority-group: {}
+            sample-interval: 1
+            switch-priority: {}
+          label: {}
+          lldp:
+            export:
+              state: disabled
+            sample-interval: 5
+          platform-stats:
+            class:
+              cpu:
+                sample-interval: 60
+                state: enabled
+              disk:
+                sample-interval: 60
+                state: enabled
+              environment-sensor:
+                sample-interval: 60
+                state: enabled
+              file-system:
+                sample-interval: 60
+                state: enabled
+              memory:
+                sample-interval: 60
+                state: enabled
+              transceiver-info:
+                sample-interval: 60
+                state: enabled
+            export:
+              sample-interval: 60
+              state: disabled
+          router:
+            bgp:
+              export:
+                state: disabled
+            export:
+              state: disabled
+            rib:
+              export:
+                state: disabled
+            sample-interval: 30
+            vrf: {}
+          snapshot:
+            port-group: {}
+          snapshot-file:
+            count: 64
+            name: /var/run/cumulus/histogram_stats
+          snapshot-interval: 1
+          software-stats:
+            systemd:
+              active-profile: default
+              export:
+                state: disabled
+              process-level: disabled
+              sample-interval: 60
+              unit-profile:
+                default:
+                  unit:
+                    asic-monitor.service: {}
+                    frr.service: {}
+                    hostapd.service: {}
+                    hw-management-sync.service: {}
+                    netq-agent.service: {}
+                    netqd.service: {}
+                    nginx.service: {}
+                    ntpsec.service: {}
+                    nv-telemetry.service: {}
+                    nvued.service: {}
+                    prometheus-node-exporter.service: {}
+                    prometheus-sdk-stats.service: {}
+                    ptp4l.service: {}
+                    snmpd.service: {}
+                    switchd.service: {}
+                    sx_sdk.service: {}
+                    wd_keepalive.service: {}
+          stats-group: {}
+        wjh:
+          channel:
+            forwarding:
+              trigger:
+                l2: {}
+                l3: {}
+                tunnel: {}
+          enable: 'on'
       vrf:
         default:
           evpn:
             enable: 'off'
-          loopback:
-            ip:
-              address:
-                127.0.0.1/8: {}
-                ::1/128: {}
           ptp:
             enable: 'on'
           router:
@@ -1440,6 +2254,7 @@ ok: [leaf01] =>
             ip:
               address:
                 127.0.0.1/8: {}
+                127.0.1.1/8: {}
                 ::1/128: {}
           ptp:
             enable: 'on'
@@ -1455,10 +2270,12 @@ ok: [leaf01] =>
             static: {}
           table: auto
 
-TASK [Get the current interface config] ****************************************
+TASK [Get the current interface config] ******************************************************************************
+Friday 25 July 2025  18:12:12 +0000 (0:00:00.609)       0:00:01.579 ***********
 ok: [leaf01]
 
-TASK [Print current interface] *************************************************
+TASK [Print current interface] ***************************************************************************************
+Friday 25 July 2025  18:12:13 +0000 (0:00:00.875)       0:00:02.454 ***********
 ok: [leaf01] =>
   msg:
     changed: false
@@ -1480,8 +2297,6 @@ ok: [leaf01] =>
           auto-negotiate: 'on'
           duplex: full
           fec: auto
-          flap-protection:
-            enable: 'on'
           mtu: 9216
           speed: auto
           state:
@@ -1489,6 +2304,8 @@ ok: [leaf01] =>
         neighbor:
           ipv4: {}
           ipv6: {}
+        sflow:
+          state: enabled
         type: eth
       lo:
         ip:
@@ -1500,23 +2317,29 @@ ok: [leaf01] =>
           ipv6:
             enable: 'on'
             forward: 'on'
-          vrf: default
         neighbor:
           ipv4: {}
           ipv6: {}
         router:
-          adaptive-routing:
-            enable: 'off'
           ospf:
             enable: 'off'
           ospf6:
             enable: 'off'
           pim:
             enable: 'off'
+        sflow:
+          state: enabled
         type: loopback
 
-PLAY RECAP *********************************************************************
+PLAY RECAP ***********************************************************************************************************
 leaf01                     : ok=4    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+Friday 25 July 2025  18:12:13 +0000 (0:00:00.563)       0:00:03.017 ***********
+===============================================================================
+Get the current config ---------------------------------------------------------------------------------------- 0.93s
+Get the current interface config ------------------------------------------------------------------------------ 0.88s
+Print current config ------------------------------------------------------------------------------------------ 0.61s
+Print current interface --------------------------------------------------------------------------------------- 0.56s
 ```
 2. The `api.yml` uses the high-level `api` module to setup a pre-login message on `leaf01`.
 ```bash

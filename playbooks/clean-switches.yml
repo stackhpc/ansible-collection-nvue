@@ -6,7 +6,8 @@
     - name: Set config to startup
       nvidia.nvue.command:
         commands:
-          - config apply startup -y
+          - config replace /usr/lib/python3/dist-packages/cue_config_v1/initial.yaml
+          - config apply -y
         assume_yes: true
 
     - name: Show current config
