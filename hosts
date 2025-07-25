@@ -1,6 +1,6 @@
 [leafs]
-leaf01 ansible_host=192.168.200.2
-leaf02 ansible_host=192.168.200.3
+leaf01 ansible_host=192.168.200.5
+leaf02 ansible_host=192.168.200.6
 
 [spines]
 spine01 ansible_host=192.168.200.4
@@ -11,7 +11,7 @@ spines
 
 [switches:vars]
 ansible_user=cumulus
-ansible_password=cumulus
+ansible_password=Cumu1usLinux!
 
 [servers]
-server01 ansible_host=192.168.200.4
+server01 ansible_host=192.168.200.3
