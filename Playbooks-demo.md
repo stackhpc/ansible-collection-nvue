@@ -174,23 +174,23 @@ nvidia.nvue                   1.2.9
 6. Verify connectivity to the switches using the `ping` module:
 ```bash
 ubuntu@oob-mgmt-server:~/workshop$ ansible switches -m ping -i hosts
-leaf01 | SUCCESS => {
+leaf02 | SUCCESS => {
     "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python3.7"
+        "discovered_interpreter_python": "/usr/bin/python3.11"
     },
     "changed": false,
     "ping": "pong"
 }
-leaf02 | SUCCESS => {
+leaf01 | SUCCESS => {
     "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python3.7"
+        "discovered_interpreter_python": "/usr/bin/python3.11"
     },
     "changed": false,
     "ping": "pong"
 }
 spine01 | SUCCESS => {
     "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python3.7"
+        "discovered_interpreter_python": "/usr/bin/python3.11"
     },
     "changed": false,
     "ping": "pong"
@@ -198,7 +198,7 @@ spine01 | SUCCESS => {
 ```
 ### Setting up NVUE API Access
 
-In Cumulus Linux 5.8, the NVUE REST API is enabled by default. 
+In Cumulus Linux 5.13, the NVUE REST API is enabled by default. 
 
 There is a sample playbook that verifies the NVUE REST API connectivity across all of the switches under `playbooks`.
  
