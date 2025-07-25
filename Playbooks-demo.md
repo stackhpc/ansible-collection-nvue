@@ -2373,17 +2373,17 @@ cumulus@leaf01:mgmt:~$ nv show mlag
 --------------  -------------------------  -----------------
 enable          on                         on
 mac-address     44:38:39:be:ef:aa          44:38:39:BE:EF:AA
-peer-ip         fe80::4ab0:2dff:feaf:a238  linklocal
+peer-ip         fe80::4ab0:2dff:fe99:9e83  linklocal
 priority        1000                       1000
 init-delay      100                        100
 debug           off                        off
 [backup]        10.10.10.2                 10.10.10.2
 peer-priority   1000
 backup-active   False
-local-id        48:b0:2d:5b:7d:85
-peer-id         48:b0:2d:af:a2:38
-local-role      primary
-peer-role       secondary
+local-id        48:b0:2d:c9:dd:8c
+peer-id         48:b0:2d:99:9e:83
+local-role      secondary
+peer-role       primary
 peer-interface  peerlink.4094
 peer-alive      True
 backup-reason
