@@ -16,12 +16,6 @@
     state: merged
     revid: '{{ revision.revid }}'
     data:
-      - id: 'eth0'
-        ip:
-          address:
-            - id: '{{ eth0_ip }}'
-          vrf: 'mgmt'
-        type: 'eth'
       - id: 'lo'
         ip:
           address:
