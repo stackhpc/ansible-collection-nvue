@@ -205,42 +205,156 @@ There is a sample playbook that verifies the NVUE REST API connectivity across a
 ```bash
 ubuntu@oob-mgmt-server:~/workshop$ ansible-playbook playbooks/check-nvue-api.yml -i hosts
 
-PLAY [Verify REST API connectivity on all the switches] *************************************
+PLAY [Verify REST API connectivity on all the switches] **************************************************************
 
-TASK [Gathering Facts] *********************************************************
+TASK [Gathering Facts] ***********************************************************************************************
+Friday 25 July 2025  18:03:54 +0000 (0:00:00.036)       0:00:00.036 ***********
 ok: [spine01]
-ok: [leaf01]
-ok: [leaf02]
-
-TASK [Test API Connectivity] ***************************************************
 ok: [leaf02]
 ok: [leaf01]
-ok: [spine01]
 
-TASK [debug] *******************************************************************
+TASK [Test API Connectivity] *****************************************************************************************
+Friday 25 July 2025  18:03:57 +0000 (0:00:02.785)       0:00:02.822 ***********
+ok: [leaf01]
+ok: [spine01]
+ok: [leaf02]
+
+TASK [debug] *********************************************************************************************************
+Friday 25 July 2025  18:03:58 +0000 (0:00:01.405)       0:00:04.228 ***********
 ok: [leaf01] =>
   apioutput:
     changed: false
     connection: close
-    content_length: '223'
+    content_length: '3422'
     content_type: application/json
     cookies: {}
     cookies_string: ''
-    date: Fri, 12 Jan 2024 10:58:15 GMT
+    date: Fri, 25 Jul 2025 18:03:58 GMT
     elapsed: 0
     failed: false
     json:
+      '1':
+        additional-data:
+          parent-revision-id: startup
+        last-apply:
+          apply-id: rev_1_apply_1
+          date: '2025-05-01 18:17:56'
+          reason: Config update
+          rev_id: '1'
+          state_controls: {}
+          type: CLI
+          user: root
+        message: 'Password sync for user: cumulus'
+        state: applied_and_saved
+        transition:
+          issue: {}
+          progress: ''
+      '2':
+        additional-data:
+          parent-revision-id: '1'
+        last-apply:
+          apply-id: rev_2_apply_1
+          date: '2025-05-01 18:21:54'
+          reason: Config update
+          rev_id: '2'
+          state_controls: {}
+          type: CLI
+          user: root
+        message: 'Password sync for user: cumulus'
+        state: applied_and_saved
+        transition:
+          issue: {}
+          progress: ''
+      '3':
+        additional-data:
+          parent-revision-id: startup
+        last-apply:
+          apply-id: rev_3_apply_1
+          date: '2025-05-01 18:28:05'
+          reason: Config update
+          rev_id: '3'
+          state_controls: {}
+          type: CLI
+          user: root
+        message: 'Password sync for user: cumulus'
+        state: applied_and_saved
+        transition:
+          issue: {}
+          progress: ''
+      '4':
+        additional-data:
+          parent-revision-id: '3'
+        last-apply:
+          apply-id: rev_4_apply_1
+          date: '2025-05-01 18:29:37'
+          reason: Config update
+          rev_id: '4'
+          state_controls: {}
+          type: CLI
+          user: root
+        message: 'Password sync for user: cumulus'
+        state: applied_and_saved
+        transition:
+          issue: {}
+          progress: ''
+      '5':
+        additional-data:
+          parent-revision-id: startup
+        last-apply:
+          apply-id: rev_5_apply_1
+          date: '2025-07-25 17:42:04'
+          reason: Config update
+          rev_id: '5'
+          state_controls: {}
+          type: CLI
+          user: root
+        message: 'Password sync for user: cumulus'
+        state: applied_and_saved
+        transition:
+          issue: {}
+          progress: ''
+      applied:
+        additional-data:
+          parent-revision-id: startup
+        last-apply:
+          apply-id: rev_5_apply_1
+          date: '2025-07-25 17:42:04'
+          reason: Config update
+          rev_id: '5'
+          state_controls: {}
+          type: CLI
+          user: root
+        message: 'Password sync for user: cumulus'
+        state: applied
+        transition:
+          issue: {}
+          progress: ''
       empty:
+        additional-data:
+          parent-revision-id: ''
         state: inactive
         transition:
           issue: {}
           progress: ''
       startup:
-        state: inactive
+        additional-data:
+          parent-revision-id: ''
+        last-apply:
+          apply-id: rev_startup_apply_3
+          date: '2025-07-25 17:41:45'
+          reason: Config update
+          rev_id: startup
+          state_controls:
+            check-health: skip
+            reload: skip
+          type: null
+          user: root
+        message: Config update by root
+        state: applied_and_saved
         transition:
           issue: {}
           progress: ''
-    msg: OK (223 bytes)
+    msg: OK (3422 bytes)
     redirected: false
     server: nginx
     status: 200
@@ -250,25 +364,136 @@ ok: [leaf02] =>
   apioutput:
     changed: false
     connection: close
-    content_length: '223'
+    content_length: '3422'
     content_type: application/json
     cookies: {}
     cookies_string: ''
-    date: Fri, 12 Jan 2024 10:58:15 GMT
+    date: Fri, 25 Jul 2025 18:03:58 GMT
     elapsed: 0
     failed: false
     json:
+      '1':
+        additional-data:
+          parent-revision-id: startup
+        last-apply:
+          apply-id: rev_1_apply_1
+          date: '2025-05-01 18:17:56'
+          reason: Config update
+          rev_id: '1'
+          state_controls: {}
+          type: CLI
+          user: root
+        message: 'Password sync for user: cumulus'
+        state: applied_and_saved
+        transition:
+          issue: {}
+          progress: ''
+      '2':
+        additional-data:
+          parent-revision-id: '1'
+        last-apply:
+          apply-id: rev_2_apply_1
+          date: '2025-05-01 18:21:54'
+          reason: Config update
+          rev_id: '2'
+          state_controls: {}
+          type: CLI
+          user: root
+        message: 'Password sync for user: cumulus'
+        state: applied_and_saved
+        transition:
+          issue: {}
+          progress: ''
+      '3':
+        additional-data:
+          parent-revision-id: startup
+        last-apply:
+          apply-id: rev_3_apply_1
+          date: '2025-05-01 18:28:05'
+          reason: Config update
+          rev_id: '3'
+          state_controls: {}
+          type: CLI
+          user: root
+        message: 'Password sync for user: cumulus'
+        state: applied_and_saved
+        transition:
+          issue: {}
+          progress: ''
+      '4':
+        additional-data:
+          parent-revision-id: '3'
+        last-apply:
+          apply-id: rev_4_apply_1
+          date: '2025-05-01 18:29:37'
+          reason: Config update
+          rev_id: '4'
+          state_controls: {}
+          type: CLI
+          user: root
+        message: 'Password sync for user: cumulus'
+        state: applied_and_saved
+        transition:
+          issue: {}
+          progress: ''
+      '5':
+        additional-data:
+          parent-revision-id: startup
+        last-apply:
+          apply-id: rev_5_apply_1
+          date: '2025-07-25 17:42:04'
+          reason: Config update
+          rev_id: '5'
+          state_controls: {}
+          type: CLI
+          user: root
+        message: 'Password sync for user: cumulus'
+        state: applied_and_saved
+        transition:
+          issue: {}
+          progress: ''
+      applied:
+        additional-data:
+          parent-revision-id: startup
+        last-apply:
+          apply-id: rev_5_apply_1
+          date: '2025-07-25 17:42:04'
+          reason: Config update
+          rev_id: '5'
+          state_controls: {}
+          type: CLI
+          user: root
+        message: 'Password sync for user: cumulus'
+        state: applied
+        transition:
+          issue: {}
+          progress: ''
       empty:
+        additional-data:
+          parent-revision-id: ''
         state: inactive
         transition:
           issue: {}
           progress: ''
       startup:
-        state: inactive
+        additional-data:
+          parent-revision-id: ''
+        last-apply:
+          apply-id: rev_startup_apply_3
+          date: '2025-07-25 17:41:45'
+          reason: Config update
+          rev_id: startup
+          state_controls:
+            check-health: skip
+            reload: skip
+          type: null
+          user: root
+        message: Config update by root
+        state: applied_and_saved
         transition:
           issue: {}
           progress: ''
-    msg: OK (223 bytes)
+    msg: OK (3422 bytes)
     redirected: false
     server: nginx
     status: 200
@@ -278,35 +503,152 @@ ok: [spine01] =>
   apioutput:
     changed: false
     connection: close
-    content_length: '223'
+    content_length: '3422'
     content_type: application/json
     cookies: {}
     cookies_string: ''
-    date: Fri, 12 Jan 2024 10:58:15 GMT
+    date: Fri, 25 Jul 2025 18:03:58 GMT
     elapsed: 0
     failed: false
     json:
+      '1':
+        additional-data:
+          parent-revision-id: startup
+        last-apply:
+          apply-id: rev_1_apply_1
+          date: '2025-05-01 18:17:56'
+          reason: Config update
+          rev_id: '1'
+          state_controls: {}
+          type: CLI
+          user: root
+        message: 'Password sync for user: cumulus'
+        state: applied_and_saved
+        transition:
+          issue: {}
+          progress: ''
+      '2':
+        additional-data:
+          parent-revision-id: '1'
+        last-apply:
+          apply-id: rev_2_apply_1
+          date: '2025-05-01 18:21:54'
+          reason: Config update
+          rev_id: '2'
+          state_controls: {}
+          type: CLI
+          user: root
+        message: 'Password sync for user: cumulus'
+        state: applied_and_saved
+        transition:
+          issue: {}
+          progress: ''
+      '3':
+        additional-data:
+          parent-revision-id: startup
+        last-apply:
+          apply-id: rev_3_apply_1
+          date: '2025-05-01 18:28:05'
+          reason: Config update
+          rev_id: '3'
+          state_controls: {}
+          type: CLI
+          user: root
+        message: 'Password sync for user: cumulus'
+        state: applied_and_saved
+        transition:
+          issue: {}
+          progress: ''
+      '4':
+        additional-data:
+          parent-revision-id: '3'
+        last-apply:
+          apply-id: rev_4_apply_1
+          date: '2025-05-01 18:29:37'
+          reason: Config update
+          rev_id: '4'
+          state_controls: {}
+          type: CLI
+          user: root
+        message: 'Password sync for user: cumulus'
+        state: applied_and_saved
+        transition:
+          issue: {}
+          progress: ''
+      '5':
+        additional-data:
+          parent-revision-id: startup
+        last-apply:
+          apply-id: rev_5_apply_1
+          date: '2025-07-25 17:42:04'
+          reason: Config update
+          rev_id: '5'
+          state_controls: {}
+          type: CLI
+          user: root
+        message: 'Password sync for user: cumulus'
+        state: applied_and_saved
+        transition:
+          issue: {}
+          progress: ''
+      applied:
+        additional-data:
+          parent-revision-id: startup
+        last-apply:
+          apply-id: rev_5_apply_1
+          date: '2025-07-25 17:42:04'
+          reason: Config update
+          rev_id: '5'
+          state_controls: {}
+          type: CLI
+          user: root
+        message: 'Password sync for user: cumulus'
+        state: applied
+        transition:
+          issue: {}
+          progress: ''
       empty:
+        additional-data:
+          parent-revision-id: ''
         state: inactive
         transition:
           issue: {}
           progress: ''
       startup:
-        state: inactive
+        additional-data:
+          parent-revision-id: ''
+        last-apply:
+          apply-id: rev_startup_apply_3
+          date: '2025-07-25 17:41:45'
+          reason: Config update
+          rev_id: startup
+          state_controls:
+            check-health: skip
+            reload: skip
+          type: null
+          user: root
+        message: Config update by root
+        state: applied_and_saved
         transition:
           issue: {}
           progress: ''
-    msg: OK (223 bytes)
+    msg: OK (3422 bytes)
     redirected: false
     server: nginx
     status: 200
     strict_transport_security: max-age=31536000; includeSubDomains
     url: https://127.0.0.1:8765/nvue_v1/revision
 
-PLAY RECAP *********************************************************************
+PLAY RECAP ***********************************************************************************************************
 leaf01                     : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
 leaf02                     : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
 spine01                    : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+Friday 25 July 2025  18:03:59 +0000 (0:00:00.448)       0:00:04.676 ***********
+===============================================================================
+Gathering Facts ----------------------------------------------------------------------------------------------- 2.79s
+Test API Connectivity ----------------------------------------------------------------------------------------- 1.41s
+debug --------------------------------------------------------------------------------------------------------- 0.45s
 ```
 
 <!-- AIR:page -->
@@ -328,911 +670,103 @@ https://www.nvidia.com/en-us/support
 The registered trademark Linux (R) is used pursuant to a sublicense from LMI,
 the exclusive licensee of Linus Torvalds, owner of the mark on a world-wide
 basis.
-cumulus@leaf01:mgmt:~$ curl -k -u cumulus:Cumu1usLinux! 'https://127.0.0.1:8765/nvue_v1/?rev=applied'
+cumulus@leaf01:mgmt:~$ curl -k -u cumulus:Cumu1usLinux! 'https://127.0.0.1:8765/nvue_v1/interface/eth0'
 {
-  "acl": {},
-  "bridge": {
-    "domain": {
-      "br_default": {
-        "ageing": 1800,
-        "encap": "802.1Q",
-        "mac-address": "auto",
-        "multicast": {
-          "snooping": {
-            "enable": "off"
-          }
-        },
-        "stp": {
-          "force-protocol-version": "rstp",
-          "mode": "rstp",
-          "priority": 32768,
-          "state": {
-            "up": {}
-          },
+  "ifindex": 2,
+  "ip": {
+    "address": {
+      "192.168.200.5/24": {},
+      "fe80::4ab0:2dff:fe1d:de32/64": {}
+    },
+    "vrf": "mgmt"
+  },
+  "link": {
+    "admin-status": "up",
+    "auto-negotiate": "off",
+    "duplex": "full",
+    "flag": {
+      "broadcast": {},
+      "lower-up": {},
+      "multicast": {},
+      "up": {}
+    },
+    "mac-address": "48:b0:2d:1d:de:32",
+    "mtu": 1500,
+    "oper-status": "up",
+    "oper-status-last-change": "2025/07/25 17:41:48.575",
+    "protodown": "disabled",
+    "speed": "1G",
+    "state": {
+      "up": {}
+    },
+    "stats": {
+      "carrier-down-count": 1,
+      "carrier-transitions": 2,
+      "carrier-up-count": 1,
+      "in-bytes": 2898739,
+      "in-drops": 0,
+      "in-errors": 0,
+      "in-pkts": 4925,
+      "out-bytes": 1489596,
+      "out-drops": 0,
+      "out-errors": 0,
+      "out-pkts": 3742
+    }
+  },
+  "lldp": {
+    "application-tlv": {},
+    "dcbx-ets-config-tlv": "off",
+    "dcbx-ets-recomm-tlv": "off",
+    "dcbx-pfc-tlv": "off",
+    "neighbor": {
+      "oob-mgmt-switch": {
+        "age": "1736",
+        "bridge": {
           "vlan": {}
         },
-        "type": "vlan-aware",
-        "untagged": 1,
-        "vlan": {
-          "1": {
-            "multicast": {
-              "snooping": {
-                "querier": {
-                  "source-ip": "0.0.0.0"
-                }
-              }
-            },
-            "ptp": {
-              "enable": "off"
-            },
-            "vni": {}
-          }
+        "chassis": {
+          "capability": {
+            "is-bridge": {},
+            "is-router": {}
+          },
+          "chassis-id": "48:b0:2d:40:58:f8",
+          "management-address-ipv4": "192.168.200.2",
+          "management-address-ipv6": "fe80::4ab0:2dff:fe00:1",
+          "system-description": "Cumulus Linux version 5.5.1 running on QEMU Standard PC (i440FX + PIIX, 1996)",
+          "system-name": "oob-mgmt-switch"
         },
-        "vlan-vni-offset": 0
+        "lldp-med": {
+          "capability": {
+            "capabilities": {},
+            "inventory": {},
+            "location": {},
+            "mdi-pd": {},
+            "mdi-pse": {},
+            "policy": {}
+          },
+          "device-type": "Network Connectivity Device",
+          "inventory": {}
+        },
+        "port": {
+          "description": "swp4",
+          "name": "swp4",
+          "pmd-autoneg": {
+            "advertised": {},
+            "autoneg": {},
+            "mau-oper-type": "1000BaseTFD - Four-pair Category 5 UTP, full duplex mode"
+          },
+          "ttl": 120,
+          "type": "ifname"
+        }
       }
-    }
+    },
+    "state": "enabled"
   },
-  "evpn": {
+  "parent": "mgmt",
+  "ptp": {
     "enable": "off"
   },
-  "interface": {
-    "eth0": {
-      "acl": {},
-      "ip": {
-        "address": {
-          "dhcp": {}
-        },
-        "gateway": {},
-        "ipv4": {
-          "forward": "off"
-        },
-        "ipv6": {
-          "enable": "on",
-          "forward": "off"
-        },
-        "vrf": "mgmt"
-      },
-      "link": {
-        "auto-negotiate": "on",
-        "duplex": "full",
-        "fec": "auto",
-        "flap-protection": {
-          "enable": "on"
-        },
-        "mtu": 9216,
-        "speed": "auto",
-        "state": {
-          "up": {}
-        }
-      },
-      "neighbor": {
-        "ipv4": {},
-        "ipv6": {}
-      },
-      "type": "eth"
-    },
-    "lo": {
-      "ip": {
-        "address": {},
-        "igmp": {
-          "enable": "off"
-        },
-        "ipv4": {
-          "forward": "on"
-        },
-        "ipv6": {
-          "enable": "on",
-          "forward": "on"
-        },
-        "vrf": "default"
-      },
-      "neighbor": {
-        "ipv4": {},
-        "ipv6": {}
-      },
-      "router": {
-        "adaptive-routing": {
-          "enable": "off"
-        },
-        "ospf": {
-          "enable": "off"
-        },
-        "ospf6": {
-          "enable": "off"
-        },
-        "pim": {
-          "enable": "off"
-        }
-      },
-      "type": "loopback"
-    }
-  },
-  "mlag": {
-    "enable": "off"
-  },
-  "nve": {
-    "vxlan": {
-      "enable": "off"
-    }
-  },
-  "platform": {
-    "pulse-per-second": {
-      "in": {
-        "channel-index": 0,
-        "logging-level": "info",
-        "pin-index": 0,
-        "signal-polarity": "rising-edge",
-        "signal-width": 500000000,
-        "state": "disabled",
-        "timestamp-correction": 0
-      },
-      "out": {
-        "channel-index": 0,
-        "frequency-adjustment": 1000000000,
-        "phase-adjustment": 0,
-        "pin-index": 1,
-        "signal-width": 500000000,
-        "state": "disabled"
-      }
-    }
-  },
-  "qos": {
-    "advance-buffer-config": {
-      "default-global": {
-        "egress-lossy-buffer": {
-          "multicast-switch-priority": {
-            "0": {
-              "service-pool": "0"
-            },
-            "1": {
-              "service-pool": "0"
-            },
-            "2": {
-              "service-pool": "0"
-            },
-            "3": {
-              "service-pool": "0"
-            },
-            "4": {
-              "service-pool": "0"
-            },
-            "5": {
-              "service-pool": "0"
-            },
-            "6": {
-              "service-pool": "0"
-            },
-            "7": {
-              "service-pool": "0"
-            }
-          },
-          "traffic-class": {
-            "0": {
-              "service-pool": "0"
-            },
-            "1": {
-              "service-pool": "0"
-            },
-            "2": {
-              "service-pool": "0"
-            },
-            "3": {
-              "service-pool": "0"
-            },
-            "4": {
-              "service-pool": "0"
-            },
-            "5": {
-              "service-pool": "0"
-            },
-            "6": {
-              "service-pool": "0"
-            },
-            "7": {
-              "service-pool": "0"
-            }
-          }
-        },
-        "egress-pool": {
-          "0": {
-            "memory-percent": 100,
-            "mode": "dynamic"
-          }
-        },
-        "ingress-lossy-buffer": {
-          "priority-group": {
-            "bulk": {
-              "service-pool": "0",
-              "switch-priority": {
-                "0": {},
-                "1": {},
-                "2": {},
-                "3": {},
-                "4": {},
-                "5": {},
-                "6": {},
-                "7": {}
-              }
-            }
-          }
-        },
-        "ingress-pool": {
-          "0": {
-            "memory-percent": 100,
-            "mode": "dynamic"
-          }
-        }
-      }
-    },
-    "congestion-control": {
-      "default-global": {
-        "traffic-class": {
-          "0": {
-            "ecn": "enable",
-            "max-threshold": 1500000,
-            "min-threshold": 150000,
-            "probability": 100,
-            "red": "disable"
-          }
-        }
-      }
-    },
-    "egress-queue-mapping": {
-      "default-global": {
-        "switch-priority": {
-          "0": {
-            "traffic-class": 0
-          },
-          "1": {
-            "traffic-class": 1
-          },
-          "2": {
-            "traffic-class": 2
-          },
-          "3": {
-            "traffic-class": 3
-          },
-          "4": {
-            "traffic-class": 4
-          },
-          "5": {
-            "traffic-class": 5
-          },
-          "6": {
-            "traffic-class": 6
-          },
-          "7": {
-            "traffic-class": 7
-          }
-        }
-      }
-    },
-    "egress-scheduler": {
-      "default-global": {
-        "traffic-class": {
-          "0": {
-            "bw-percent": 12,
-            "mode": "dwrr"
-          },
-          "1": {
-            "bw-percent": 13,
-            "mode": "dwrr"
-          },
-          "2": {
-            "bw-percent": 12,
-            "mode": "dwrr"
-          },
-          "3": {
-            "bw-percent": 13,
-            "mode": "dwrr"
-          },
-          "4": {
-            "bw-percent": 12,
-            "mode": "dwrr"
-          },
-          "5": {
-            "bw-percent": 13,
-            "mode": "dwrr"
-          },
-          "6": {
-            "bw-percent": 12,
-            "mode": "dwrr"
-          },
-          "7": {
-            "bw-percent": 13,
-            "mode": "dwrr"
-          }
-        }
-      }
-    },
-    "egress-shaper": {},
-    "link-pause": {},
-    "mapping": {
-      "default-global": {
-        "pcp": {
-          "0": {
-            "switch-priority": 0
-          },
-          "1": {
-            "switch-priority": 1
-          },
-          "2": {
-            "switch-priority": 2
-          },
-          "3": {
-            "switch-priority": 3
-          },
-          "4": {
-            "switch-priority": 4
-          },
-          "5": {
-            "switch-priority": 5
-          },
-          "6": {
-            "switch-priority": 6
-          },
-          "7": {
-            "switch-priority": 7
-          }
-        },
-        "port-default-sp": 0,
-        "trust": "l2"
-      }
-    },
-    "pfc": {},
-    "pfc-watchdog": {
-      "polling-interval": 100,
-      "robustness": 3
-    },
-    "remark": {
-      "default-global": {}
-    },
-    "roce": {
-      "enable": "off"
-    },
-    "traffic-pool": {
-      "default-lossy": {
-        "memory-percent": 100,
-        "switch-priority": {
-          "0": {},
-          "1": {},
-          "2": {},
-          "3": {},
-          "4": {},
-          "5": {},
-          "6": {},
-          "7": {}
-        }
-      }
-    }
-  },
-  "router": {
-    "adaptive-routing": {
-      "enable": "off"
-    },
-    "bgp": {
-      "enable": "off"
-    },
-    "igmp": {
-      "enable": "off"
-    },
-    "nexthop": {
-      "group": {}
-    },
-    "ospf": {
-      "enable": "off"
-    },
-    "ospf6": {
-      "enable": "off"
-    },
-    "password-obfuscation": "disabled",
-    "pbr": {
-      "enable": "off"
-    },
-    "pim": {
-      "enable": "off"
-    },
-    "policy": {
-      "as-path-list": {},
-      "community-list": {},
-      "ext-community-list": {},
-      "large-community-list": {},
-      "prefix-list": {},
-      "route-map": {}
-    },
-    "ptm": {
-      "enable": "off"
-    },
-    "vrr": {
-      "enable": "off"
-    },
-    "vrrp": {
-      "enable": "off"
-    }
-  },
-  "service": {
-    "dhcp-relay": {},
-    "dhcp-relay6": {},
-    "dhcp-server": {},
-    "dhcp-server6": {},
-    "dns": {},
-    "lldp": {
-      "dot1-tlv": "off",
-      "lldp-med-inventory-tlv": "off",
-      "mode": "default",
-      "tx-hold-multiplier": 4,
-      "tx-interval": 30
-    },
-    "ntp": {},
-    "ptp": {
-      "1": {
-        "acceptable-master": {},
-        "domain": 0,
-        "enable": "off",
-        "ip-dscp": 46,
-        "logging-level": "info",
-        "monitor": {
-          "max-offset-threshold": 50,
-          "max-timestamp-entries": 100,
-          "max-violation-log-entries": 4,
-          "max-violation-log-sets": 2,
-          "min-offset-threshold": -50,
-          "path-delay-threshold": 200,
-          "violation-log-interval": 1
-        },
-        "priority1": 128,
-        "priority2": 128,
-        "profile": {
-          "default-1588": {
-            "announce-interval": 1,
-            "announce-timeout": 3,
-            "delay-mechanism": "end-to-end",
-            "delay-req-interval": 0,
-            "domain": 0,
-            "priority1": 128,
-            "priority2": 128,
-            "profile-type": "ieee-1588",
-            "sync-interval": 0,
-            "transport": "ipv4",
-            "two-step": "on"
-          },
-          "default-itu-8275-1": {
-            "announce-interval": -3,
-            "announce-timeout": 3,
-            "delay-mechanism": "end-to-end",
-            "delay-req-interval": -4,
-            "domain": 24,
-            "local-priority": 128,
-            "priority1": 128,
-            "priority2": 128,
-            "profile-type": "itu-g-8275-1",
-            "sync-interval": -4,
-            "transport": "802.3",
-            "two-step": "on"
-          },
-          "default-itu-8275-2": {
-            "announce-interval": 0,
-            "announce-timeout": 3,
-            "delay-mechanism": "end-to-end",
-            "delay-req-interval": -6,
-            "domain": 44,
-            "local-priority": 128,
-            "priority1": 128,
-            "priority2": 128,
-            "profile-type": "itu-g-8275-2",
-            "sync-interval": -6,
-            "transport": "ipv4",
-            "two-step": "on"
-          }
-        },
-        "servo": "auto",
-        "two-step": "on",
-        "unicast-master": {}
-      }
-    },
-    "snmp-server": {
-      "enable": "off"
-    },
-    "syslog": {},
-    "telemetry": {
-      "enable": "off"
-    }
-  },
-  "system": {
-    "aaa": {
-      "authentication-order": {},
-      "class": {
-        "nvapply": {
-          "action": "allow",
-          "command-path": {
-            "/": {
-              "permission": "all"
-            }
-          }
-        },
-        "nvshow": {
-          "action": "allow",
-          "command-path": {
-            "/": {
-              "permission": "ro"
-            }
-          }
-        },
-        "sudo": {
-          "action": "allow",
-          "command-path": {
-            "/": {
-              "permission": "all"
-            }
-          }
-        }
-      },
-      "radius": {
-        "enable": "off"
-      },
-      "role": {
-        "nvue-admin": {
-          "class": {
-            "nvapply": {}
-          }
-        },
-        "nvue-monitor": {
-          "class": {
-            "nvshow": {}
-          }
-        },
-        "system-admin": {
-          "class": {
-            "nvapply": {},
-            "sudo": {}
-          }
-        }
-      },
-      "tacacs": {
-        "enable": "off"
-      },
-      "user": {}
-    },
-    "acl": {
-      "mode": "atomic"
-    },
-    "api": {
-      "certificate": "self-signed",
-      "listening-address": {},
-      "port": 8765,
-      "state": "enabled"
-    },
-    "config": {
-      "apply": {
-        "ignore": {},
-        "overwrite": "all"
-      },
-      "auto-save": {
-        "enable": "off"
-      },
-      "snippet": {}
-    },
-    "control-plane": {
-      "acl": {},
-      "policer": {
-        "acl-log": {
-          "burst": 100,
-          "rate": 100,
-          "state": "on"
-        },
-        "arp": {
-          "burst": 800,
-          "rate": 800,
-          "state": "on"
-        },
-        "bfd": {
-          "burst": 2000,
-          "rate": 2000,
-          "state": "on"
-        },
-        "bgp": {
-          "burst": 2000,
-          "rate": 2000,
-          "state": "on"
-        },
-        "catch-all": {
-          "burst": 100,
-          "rate": 100,
-          "state": "on"
-        },
-        "clag": {
-          "burst": 2000,
-          "rate": 2000,
-          "state": "on"
-        },
-        "dhcp": {
-          "burst": 2000,
-          "rate": 2000,
-          "state": "on"
-        },
-        "eapol": {
-          "burst": 2000,
-          "rate": 2000,
-          "state": "on"
-        },
-        "icmp-def": {
-          "burst": 40,
-          "rate": 100,
-          "state": "on"
-        },
-        "icmp6-def-mld": {
-          "burst": 100,
-          "rate": 300,
-          "state": "on"
-        },
-        "icmp6-neigh": {
-          "burst": 500,
-          "rate": 500,
-          "state": "on"
-        },
-        "igmp": {
-          "burst": 1000,
-          "rate": 1000,
-          "state": "on"
-        },
-        "ip2me": {
-          "burst": 1000,
-          "rate": 1000,
-          "state": "on"
-        },
-        "l3-local": {
-          "burst": 100,
-          "rate": 400,
-          "state": "on"
-        },
-        "lacp": {
-          "burst": 2000,
-          "rate": 2000,
-          "state": "on"
-        },
-        "lldp-ptp": {
-          "burst": 2500,
-          "rate": 2500,
-          "state": "on"
-        },
-        "nat": {
-          "burst": 200,
-          "rate": 200,
-          "state": "on"
-        },
-        "pim-ospf-rip": {
-          "burst": 2000,
-          "rate": 2000,
-          "state": "on"
-        },
-        "rpvst": {
-          "burst": 2000,
-          "rate": 2000,
-          "state": "on"
-        },
-        "span-cpu": {
-          "burst": 100,
-          "rate": 100,
-          "state": "on"
-        },
-        "ssh": {
-          "burst": 1000,
-          "rate": 1000,
-          "state": "on"
-        },
-        "stp": {
-          "burst": 2000,
-          "rate": 2000,
-          "state": "on"
-        },
-        "unknown-ipmc": {
-          "burst": 1000,
-          "rate": 1000,
-          "state": "on"
-        }
-      },
-      "trap": {}
-    },
-    "counter": {
-      "polling-interval": {
-        "logical-interface": 5,
-        "physical-interface": 2
-      }
-    },
-    "dot1x": {
-      "dynamic-vlan": "disabled",
-      "max-stations": 6,
-      "radius": {
-        "server": {}
-      },
-      "reauthentication-interval": 0
-    },
-    "forwarding": {
-      "ecmp-hash": {
-        "destination-ip": "on",
-        "destination-port": "on",
-        "gtp-teid": "off",
-        "ingress-interface": "off",
-        "inner-destination-ip": "off",
-        "inner-destination-port": "off",
-        "inner-ip-protocol": "off",
-        "inner-ipv6-label": "off",
-        "inner-source-ip": "off",
-        "inner-source-port": "off",
-        "ip-protocol": "on",
-        "ipv6-label": "on",
-        "source-ip": "on",
-        "source-port": "on"
-      },
-      "ecmp-weight-normalisation": {
-        "max-hw-weight": 32,
-        "mode": "enabled"
-      },
-      "host-route-preference": "route",
-      "lag-hash": {
-        "destination-ip": "on",
-        "destination-mac": "on",
-        "destination-port": "on",
-        "ether-type": "on",
-        "gtp-teid": "off",
-        "ip-protocol": "on",
-        "source-ip": "on",
-        "source-mac": "on",
-        "source-port": "on",
-        "vlan": "on"
-      },
-      "programming": {
-        "log-level": "info"
-      }
-    },
-    "global": {
-      "anycast-id": "none",
-      "anycast-mac": "none",
-      "arp": {
-        "base-reachable-time": "auto"
-      },
-      "fabric-id": 1,
-      "fabric-mac": "none",
-      "nd": {
-        "base-reachable-time": "auto"
-      },
-      "reserved": {
-        "routing-table": {
-          "pbr": {
-            "begin": 10000,
-            "end": 4294966272
-          }
-        },
-        "vlan": {
-          "internal": {
-            "range": "3725-3999"
-          },
-          "l3-vni-vlan": {
-            "begin": 4000,
-            "end": 4064
-          }
-        }
-      },
-      "system-mac": "auto"
-    },
-    "hostname": "cumulus",
-    "link": {
-      "flap-protection": {
-        "interval": 10,
-        "threshold": 5
-      }
-    },
-    "port-mirror": {
-      "session": {}
-    },
-    "reboot": {
-      "mode": "cold"
-    },
-    "security": {
-      "password-hardening": {
-        "digits-class": "enabled",
-        "expiration": 180,
-        "expiration-warning": 15,
-        "history-cnt": 10,
-        "len-min": 8,
-        "lower-class": "enabled",
-        "reject-user-passw-match": "enabled",
-        "special-class": "enabled",
-        "state": "enabled",
-        "upper-class": "enabled"
-      }
-    },
-    "ssh-server": {
-      "allow-users": {},
-      "authentication-retries": 6,
-      "deny-users": {},
-      "inactive-timeout": 0,
-      "login-timeout": 120,
-      "max-sessions-per-connection": 10,
-      "max-unauthenticated": {
-        "session-count": 100,
-        "throttle-percent": 30,
-        "throttle-start": 10
-      },
-      "permit-root-login": "prohibit-password",
-      "port": {},
-      "state": "enabled",
-      "vrf": {}
-    },
-    "synce": {
-      "enable": "off"
-    },
-    "wjh": {
-      "enable": "off"
-    }
-  },
-  "vrf": {
-    "default": {
-      "evpn": {
-        "enable": "off"
-      },
-      "loopback": {
-        "ip": {
-          "address": {
-            "127.0.0.1/8": {},
-            "::1/128": {}
-          }
-        }
-      },
-      "ptp": {
-        "enable": "on"
-      },
-      "router": {
-        "bgp": {
-          "enable": "off"
-        },
-        "nexthop-tracking": {},
-        "ospf": {
-          "enable": "off"
-        },
-        "ospf6": {
-          "enable": "off"
-        },
-        "pim": {
-          "enable": "off"
-        },
-        "rib": {},
-        "static": {}
-      },
-      "table": "auto"
-    },
-    "mgmt": {
-      "evpn": {
-        "enable": "off"
-      },
-      "loopback": {
-        "ip": {
-          "address": {
-            "127.0.0.1/8": {},
-            "::1/128": {}
-          }
-        }
-      },
-      "ptp": {
-        "enable": "on"
-      },
-      "router": {
-        "bgp": {
-          "enable": "off"
-        },
-        "nexthop-tracking": {},
-        "ospf": {
-          "enable": "off"
-        },
-        "ospf6": {
-          "enable": "off"
-        },
-        "rib": {},
-        "static": {}
-      },
-      "table": "auto"
-    }
-  }
+  "type": "eth"
 }
 cumulus@leaf01:mgmt:~$ exit
 logout
