@@ -2369,9 +2369,9 @@ ubuntu@oob-mgmt-server:~/workshop$ ansible-playbook -v playbooks/MLAG/mlag-role-
 ```bash
 ubuntu@oob-mgmt-server:~/workshop$ ssh cumulus@leaf01
 cumulus@leaf01:mgmt:~$ nv show mlag
-                operational                applied
---------------  -------------------------  -----------------
-enable          on                         on
+                operational                applied            pending
+--------------  -------------------------  -----------------  -------
+enable          on                         on                 off
 mac-address     44:38:39:be:ef:aa          44:38:39:BE:EF:AA
 peer-ip         fe80::4ab0:2dff:fe99:9e83  linklocal
 priority        1000                       1000
@@ -2391,12 +2391,12 @@ backup-reason
 
 Verify MLAG interfaces state:
 ```bash
-cumulus@leaf01:mgmt:~$ net show clag
+cumulus@leaf01:mgmt:~$ clagctl
 The peer is alive
-     Our Priority, ID, and Role: 1000 48:b0:2d:5b:7d:85 primary
-    Peer Priority, ID, and Role: 1000 48:b0:2d:af:a2:38 secondary
-          Peer Interface and IP: peerlink.4094 fe80::4ab0:2dff:feaf:a238 (linklocal)
-                      Backup IP: 10.10.10.2 (inactive)
+     Our Priority, ID, and Role: 1000 48:b0:2d:c9:dd:8c secondary
+    Peer Priority, ID, and Role: 1000 48:b0:2d:99:9e:83 primary
+          Peer Interface and IP: peerlink.4094 fe80::4ab0:2dff:fe99:9e83 (linklocal)
+                      Backup IP: 10.10.10.2 (active)
                      System MAC: 44:38:39:be:ef:aa
 
 CLAG Interfaces
@@ -2414,9 +2414,9 @@ bridge-priority         32768                      32768                      -
 bridge-stp-mode         rstp                       rstp                       -
 bridge-stp-state        on                         on                         -
 bridge-type             vlan-aware                 vlan-aware                 -
-clag-pkg-version        1.6.0-cl5.7.0u8            1.6.0-cl5.7.0u8            -
-clag-protocol-version   1.7.0                      1.7.0                      -
-peer-ip                 fe80::4ab0:2dff:feaf:a238  fe80::4ab0:2dff:feaf:a238  -
+clag-pkg-version        1.6.0-cl5.13.0u3           1.6.0-cl5.13.0u3           -
+clag-protocol-version   1.8.0                      1.8.0                      -
+peer-ip                 fe80::4ab0:2dff:fe99:9e83  fe80::4ab0:2dff:fe99:9e83  -
 peerlink-bridge-member  Yes                        Yes                        -
 peerlink-mtu            9216                       9216                       -
 peerlink-native-vlan    1                          1                          -
@@ -2427,15 +2427,15 @@ system-mac              44:38:39:be:ef:aa          44:38:39:be:ef:aa          -
 ```bash
 cumulus@leaf01:mgmt:~$  nv show interface --view=mlag-cc
 Interface  Parameter         LocalValue         PeerValue          Conflict
----------  ----------------  -----------------  -----------------  -------------------------
+---------  ----------------  -----------------  -----------------  --------
 bond1      clag-id           1                  1                  -
            lacp-partner-mac  00:00:00:00:00:00  00:00:00:00:00:00  -
            lacp-actor-mac    44:38:39:be:ef:aa  44:38:39:be:ef:aa  -
-           vlan-id           None               None               Consistency-Check Ignored
-           native-vlan       -                  -                  Consistency-Check Ignored
-           master            -                  NOT-SYNCED         -
+           vlan-id           1, 10              1, 10              -
+           native-vlan       1                  1                  -
+           master            br_default         NOT-SYNCED         -
            mtu               9216               9216               -
-           bridge-learning   no                 no                 -
+           bridge-learning   yes                yes                -
            bpdu-guard        off                off                -
            restricted-role   no                 no                 -
 ```
@@ -2450,40 +2450,49 @@ ubuntu@oob-mgmt-server:~/workshop$ ansible-playbook -v playbooks/BGP/bgp-role-sp
 5. Verify BGP peerings on switch `leaf01`:
 ```bash
 ubuntu@oob-mgmt-server:~/workshop$ ssh cumulus@leaf01
-cumulus@leaf01:mgmt:~$ net show bgp summary
-show bgp ipv4 unicast summary
-=============================
+cumulus@leaf01:mgmt:~$ sudo vtysh
+
+Hello, this is FRRouting (version 8.4.3).
+Copyright 1996-2005 Kunihiro Ishiguro, et al.
+
+leaf01# show ip bgp summary
+
+IPv4 Unicast Summary (VRF default):
 BGP router identifier 10.10.10.1, local AS number 65101 vrf-id 0
 BGP table version 4
-RIB entries 7, using 1344 bytes of memory
+RIB entries 7, using 1568 bytes of memory
 Peers 2, using 40 KiB of memory
 
 Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
-spine01(swp51)  4      65199        12        13        0    0    0 00:00:18            2        4 N/A
+spine01(swp51)  4      65199        64        65        0    0    0 00:02:53            3        4 N/A
 swp52           4          0         0         0        0    0    0    never         Idle        0 N/A
 
 Total number of neighbors 2
 
+leaf01# show ip route
+Codes: K - kernel route, C - connected, S - static, R - RIP,
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, A - Babel, D - SHARP, F - PBR, f - OpenFabric,
+       Z - FRR,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
 
-show bgp ipv6 unicast summary
-=============================
-% No BGP neighbors found in VRF default
-
-
-show bgp l2vpn evpn summary
-===========================
-% No BGP neighbors found in VRF default
+C>* 10.1.10.0/24 is directly connected, vlan10, 00:04:14
+C>* 10.10.10.1/32 is directly connected, lo, 00:04:14
+B>* 10.10.10.2/32 [20/0] via fe80::4ab0:2dff:fe3e:f0d8, swp51, weight 1, 00:03:39
+B>* 10.10.10.101/32 [20/0] via fe80::4ab0:2dff:fe3e:f0d8, swp51, weight 1, 00:03:39
 
 cumulus@leaf01:mgmt:~$ nv show vrf default router bgp neighbor
 
-AS - Remote Autonomous System, Afi-Safi - Address family, PfxSent - Transmitted
-prefix counter, PfxRcvd - Recieved prefix counter
+AS - Remote Autonomous System, PeerEstablishedTime - Peer established time in
+UTC format, UpTime - Last connection reset time in days,hours:min:sec, Afi-Safi
+- Address family, PfxSent - Transmitted prefix counter, PfxRcvd - Recieved
+prefix counter
 
-Neighbor  AS     State        Uptime    ResetTime  MsgRcvd  MsgSent  Afi-Safi      PfxSent  PfxRcvd
---------  -----  -----------  --------  ---------  -------  -------  ------------  -------  -------
-swp51     65199  established  00:01:35  149000     38       39       ipv4-unicast  4        2
-swp52            idle                   149000     0        0        ipv4-unicast
-
+Neighbor  AS     State        PeerEstablishedTime   UpTime   MsgRcvd  MsgSent  Afi-Safi      PfxSent  PfxRcvd
+--------  -----  -----------  --------------------  -------  -------  -------  ------------  -------  -------
+swp51     65199  established  2025-07-25T18:46:36Z  0:04:44  90       91       ipv4-unicast  4        3
+swp52            idle                               0:04:44  0        0        ipv4-unicast  0        0
 ```
 <!-- AIR:page -->
 ## Additional Resources
