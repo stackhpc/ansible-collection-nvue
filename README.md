@@ -1,106 +1,77 @@
-# NVIDIA NVUE Collection (NVIDIA Cumulus Linux only)
+# NVIDIA Cumulus Linux Automation Workshop using NVUE and Ansible
 
+This branch contains NVUE and Ansible automation to configure different demo scenarios using [NVUE](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/System-Configuration/NVIDIA-User-Experience-NVUE/) on Cumulus Linux 5.13.
 
-[![CI](https://gitlab.com/nvidia-networking/systems-engineering/nvue/badges/main/pipeline.svg)](https://gitlab.com/nvidia-networking/systems-engineering/nvue/-/pipelines?scope=branches)
+[![License](https://img.shields.io/badge/License-Apache%202.0-83389B.svg)](https://opensource.org/licenses/Apache-2.0)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](http://makeapullrequest.com)
+[![Slack Status](https://img.shields.io/badge/Slack-2800+-F1446F)](https://slack.cumulusnetworks.com)
+[![Code of Conduct](https://img.shields.io/badge/Contributing-Code%20of%20Conduct-1EB5BD)](https://docs.cumulusnetworks.com/contributor-guide/#contributor-covenant-code-of-conduct)
 
-The NVIDIA NVUE Collection (Cumulus Linux only) includes Ansible modules to help you interact with NVIDIA devices running Cumulus Linux. Currently, it includes the following modules:
+<img src="https://www.ansible.com/hubfs/2016_Images/Assets/Ansible-Mark-Large-RGB-BlackOutline.png" height="150" title="Ansible" /> 
+<img src="https://www.nvidia.com/content/dam/en-zz/Solutions/about-nvidia/logo-and-brand/01-nvidia-logo-vert-500x200-2c50-d@2x.png" height="150" title="NVIDIA" />
 
-| Module | Description |
-| ------ | ----------  |
-| nvidia.nvue.command | A wrapper around `nv` command line tool with added templating and automated dialog prompting. | 
-| nvidia.nvue.api | Send and retrieve NVUE configuration via REST API. | 
-| nvidia.nvue.acl | ACL rules via REST API. | 
-| nvidia.nvue.bridge | Bridge configuration via REST API. | 
-| nvidia.nvue.config | Revisions via REST API. | 
-| nvidia.nvue.evpn | EVPN configuration via REST API. | 
-| nvidia.nvue.interface | Interface configuration via REST API. | 
-| nvidia.nvue.mlag | MLAG configuration via REST API. | 
-| nvidia.nvue.qos | QoS configuration via REST API. |
-| nvidia.nvue.router | Router configuration via REST API. | 
-| nvidia.nvue.service | Service configuration via REST API. | 
-| nvidia.nvue.system | System configuration via REST API. | 
-| nvidia.nvue.vrf | VRF configuration via REST API. | 
-| nvidia.nvue.vxlan | VXLAN configuration via REST API. | 
+This repository contains examples that will help you understand the [Ansible NVUE modules](https://galaxy.ansible.com/nvidia/nvue) and use it to configure various scenarios. 
 
-## Ansible version compatibility
+## How to Use
 
-Tested with the Ansible Core 2.12 and 2.13
-
-## Python version compatibility
-
-Supports Python 3.8 and higher.
-
-## Installing this collection
-
-### Installing from Ansible Galaxy - Once certification is complete
-
-You can install the NVIDIA NVUE collection with the Ansible Galaxy CLI:
-
+Install the Ansible NVUE module using:
 ```
-ansible-galaxy collection install nvidia.nvue
+ubuntu@oob-management:~ $ ansible-galaxy install nvidia.nvue
+```
+Clone this repository to access the examples, and run the playbooks in the `playbooks/` directory with the `ansible-playbook` command and specify the inventory `hosts` file using the `-i` flag:
+```bash
+ubuntu@server:~$ git clone https://gitlab.com/nvidia-networking/systems-engineering/nvue.git
+ubuntu@server:~$ cd nvue/
+ubuntu@server:~/cumulus_ansible_modules$ git checkout cumulus-linux-513-automation-workshop
+ubuntu@server:~/cumulus_ansible_modules-nvue$ ansible-playbook playbooks/api.yml -i hosts
 ```
 
-You can also include it in a requirements.yml file and install it with `ansible-galaxy collection install -r requirements.yml`, using the format:
+## Requirements
 
-```
----
-collections:
-  - name: nvidia.nvue
-```
+* NVIDIA Cumulus Linux Version
 
-### Installing from git
+```bash
+cumulus@leaf01:mgmt:~$ nv show system
+             operational          applied
+-----------  -------------------  -------
+uptime             0:08:19                                               
+hostname           leaf01                                        cumulus
+product-name       Cumulus Linux                                         
+platform           N/A                                                   
+system-memory      1.17 GB used / 196.38 MB free / 1.67 GB total         
+swap-memory        0 Bytes used / 0 Bytes free / 0 Bytes total           
+health-status      Not OK                                                
+date-time          2025-07-25 17:49:31                                   
+status             N/A                                                   
+timezone           Etc/UTC                                               
+version                                                                  
+  onie             N/A                                                   
+  kernel           6.1.0-cl-1-amd64                                      
+  base-os          Debian GNU/Linux 12.10                                
+  product-release  5.13.0                                                
+  image                                                                  
+    build-id       5.13.0.0050                                           
+    build-date     Thu May 01 18:06:14 UTC 2025 
+  ```
 
-You can install the NVIDIA NVUE collection using the git URL:
-
-```
-ansible-galaxy collection install git+https://gitlab.com/nvidia-networking/systems-engineering/nvue.git
-```
-
-## Using this collection
-
-You can call modules by their Fully Qualified Collection Name (FQCN), such as `nvidia.nvue.command` or `nvidia.nvue.api`:
-
-
-```
-- name: Set prefix lists
-  nvidia.nvue.command: 
-    template: |
-      {% for rule in rules %}
-      set router policy prefix-list PL rule {{ rule.id }} match {{ rule.match }}
-      set router policy prefix-list PL rule {{ rule.id }} action {{ rule.action }}
-      {% endfor %}
-    apply: true
-    assume_yes: true
-  vars:
-    rules:
-    - id: 10
-      match: 1.1.1.1/32
-      action: permit
-    - id: 20
-      match: 8.8.8.8/32
-      action: deny
-```
-
-## Examples
-
-For additional usage examples please refer to the `./examples` directory. You can find playbooks that shows some of the common ways of interacting with the collection modules and roles:
-
-| Module | Playbook | 
-| ------ | ---------|
-| nvidia.nvue.command | [command.yml](https://gitlab.com/nvidia-networking/systems-engineering/nvue/-/blob/main/examples/playbooks/command.yml) | 
-| nvidia.nvue.api | [api.yml](https://gitlab.com/nvidia-networking/systems-engineering/nvue/-/blob/main/examples/playbooks/api.yml) | 
-| nvidia.nvue.bridge | [bridge.yaml](https://gitlab.com/nvidia-networking/systems-engineering/nvue/-/blob/main/examples/playbooks/bridge.yaml) | 
-| nvidia.nvue.interface | [interface.yaml](https://gitlab.com/nvidia-networking/systems-engineering/nvue/-/blob/main/examples/playbooks/interface.yaml) | 
-| nvidia.nvue.config | [revision.yaml](https://gitlab.com/nvidia-networking/systems-engineering/nvue/-/blob/main/examples/playbooks/revision.yml) | 
-
-| Role | Playbook | 
-| ------ | ---------|
-| nvidia.nvue.system | [system-role.yml](https://gitlab.com/nvidia-networking/systems-engineering/nvue/-/tree/main/examples/playbooks/roles/system-role.yml) | 
-| nvidia.nvue.mlag | [mlag-role.yml](https://gitlab.com/nvidia-networking/systems-engineering/nvue/-/tree/main/examples/playbooks/roles/mlag-role-leaf.yml) | 
-| nvidia.nvue.bgp | [bgp-role.yaml](https://gitlab.com/nvidia-networking/systems-engineering/nvue/-/tree/main/examples/playbooks/roles/bgp-role-leaf.yml) | 
-
-## Licensing
-
-GNU General Public License v3.0 or later.
-
-See [LICENSE](./LICENSE) to see the full text.
+* Ansible Version
+```bash
+ubuntu@oob-mgmt-server:~$ ansible --version
+ansible [core 2.14.3]
+  config file = /etc/ansible/ansible.cfg
+  configured module search path = ['/home/ubuntu/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']
+  ansible python module location = /usr/lib/python3/dist-packages/ansible
+  ansible collection location = /home/ubuntu/.ansible/collections:/usr/share/ansible/collections
+  executable location = /usr/bin/ansible
+  python version = 3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0] (/usr/bin/python3)
+  jinja version = 3.0.3
+  libyaml = True
+  ```
+* Ubuntu Version
+```bash
+ubuntu@oob-mgmt-server:~$ cat /etc/lsb-release
+DISTRIB_ID=Ubuntu
+DISTRIB_RELEASE=22.04
+DISTRIB_CODENAME=jammy
+DISTRIB_DESCRIPTION="Ubuntu 22.04.3 LTS"
+  ```

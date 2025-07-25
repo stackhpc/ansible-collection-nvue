@@ -1,0 +1,5 @@
+---
+host_variables:
+  system: 
+    message: 
+      "pre-login": "Test pre-login message"

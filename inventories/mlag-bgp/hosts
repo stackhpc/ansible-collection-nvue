@@ -1,0 +1,14 @@
+[leafs]
+leaf[01:02]
+
+[spines]
+spine01
+
+[switches:children]
+leafs
+spines
+
+[switches:vars]
+ansible_user=cumulus
+ansible_password=Cumu1usLinux!
+timezone=Etc/UTC
