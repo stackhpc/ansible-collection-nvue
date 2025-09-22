@@ -155,7 +155,7 @@ def run_nvue(module):
     diff_cmd = "config diff -v -o commands"
     diff = run_nvue_cmd(module, diff_cmd)
 
-    apply_cmd = "config apply"
+    apply_cmd = "config apply --confirm"
     apply = module.params.get("apply")
     if module.params.get("assume_yes"):
         apply_cmd += " --assume-yes"
@@ -168,6 +168,7 @@ def run_nvue(module):
         result = run_nvue_cmd(module, apply_cmd)
         output += result
         changed = True
+        run_nvue_cmd(module, 'config apply --confirm-yes')
 
     save_cmd = "config save"
     save = module.params.get("save")
