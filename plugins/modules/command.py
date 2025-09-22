@@ -152,10 +152,8 @@ def run_nvue(module):
     output = "\n".join(output_lines)
 
     # diff = {}
-    diff_cmd = "config diff"
-    diff = run_nvue_cmd(
-        module, diff_cmd, errmsg="unable to run nv config diff", accept_ret_code=(0, 1)
-    )
+    diff_cmd = "config diff -v -o commands"
+    diff = run_nvue_cmd(module, diff_cmd)
 
     apply_cmd = "config apply"
     apply = module.params.get("apply")
